@@ -128,6 +128,14 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           My Plants
         </button>
+        <button data-tab="seeds" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-6m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6zm0-10V6m0 0c0-2 1.5-3.5 3.5-3.5C15.5 4.5 14 6 12 6z"/></svg>
+          Seeds
+        </button>
+        <button data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Care Guide
+        </button>
         <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           Settings / Data
@@ -168,20 +176,28 @@
     </div>
 
     <!-- Mobile Bottom Tab Navigation -->
-    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-sage-border grid grid-cols-4 safe-bottom">
-      <button data-tab="queue" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-medium transition">
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-sage-border grid grid-cols-6 safe-bottom">
+      <button data-tab="queue" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
         <span>Today</span>
       </button>
-      <button data-tab="calendar" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-medium transition">
+      <button data-tab="calendar" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
         <span>Calendar</span>
       </button>
-      <button data-tab="plants" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-medium transition">
+      <button data-tab="plants" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span>My Plants</span>
+        <span>Plants</span>
       </button>
-      <button data-tab="settings" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-medium transition">
+      <button data-tab="seeds" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-6m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6zm0-10V6m0 0c0-2 1.5-3.5 3.5-3.5C15.5 4.5 14 6 12 6z"/></svg>
+        <span>Seeds</span>
+      </button>
+      <button data-tab="guide" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Guide</span>
+      </button>
+      <button data-tab="settings" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         <span>Settings</span>
       </button>
@@ -210,23 +226,13 @@
       'Living room (Indoors, large window)'
     ];
 
-    const TASK_META = {
-      'Fertilizing': { color: 'bg-batch-tint text-batch border-batch-border', dot: '#1d6f8a', icon: '🧪' },
-      'Pruning/Deadheading': { color: 'bg-emerald-50 text-emerald-800 border-emerald-200', dot: '#059669', icon: '✂️' },
-      'Repotting Check': { color: 'bg-amber-50 text-amber-800 border-amber-200', dot: '#d97706', icon: '🪴' },
-      'Pest/Scale Inspection': { color: 'bg-rose-50 text-rose-800 border-rose-200', dot: '#e11d48', icon: '🔍' },
-      'Rotating Pot': { color: 'bg-indigo-50 text-indigo-800 border-indigo-200', dot: '#4f46e5', icon: '🔄' },
-      'Leaf Cleaning/Dusting': { color: 'bg-teal-50 text-teal-800 border-teal-200', dot: '#0d9488', icon: '✨' },
-      'Soil Flush': { color: 'bg-sky-50 text-sky-800 border-sky-200', dot: '#0284c7', icon: '🚿' },
-      'Pest Treatment': { color: 'bg-red-50 text-red-800 border-red-200', dot: '#dc2626', icon: '🛡️' },
-      'Bloom/Fruiting Feed': { color: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200', dot: '#c026d3', icon: '🌸' },
-      'Epsom Salt (Magnesium)': { color: 'bg-cyan-50 text-cyan-800 border-cyan-200', dot: '#0891b2', icon: '🧂' },
-      'Chelated Micronutrients': { color: 'bg-violet-50 text-violet-800 border-violet-200', dot: '#7c3aed', icon: '🧬' },
-      'Banana Extract (Liquid)': { color: 'bg-yellow-50 text-yellow-800 border-yellow-200', dot: '#ca8a04', icon: '🍌' },
-      'Eggshell Extract (Calcium)': { color: 'bg-stone-50 text-stone-800 border-stone-200', dot: '#57534e', icon: '🥚' },
-      'Drought Cycle Check': { color: 'bg-orange-50 text-orange-800 border-orange-200', dot: '#ea580c', icon: '☀️' },
-      'Repot': { color: 'bg-orange-50 text-orange-800 border-orange-200', dot: '#ea580c', icon: '🏺' }
-    };
+    const SEED_STAGES = [
+      { id: 'Sown', label: 'Sown', icon: '🫘', color: 'bg-stone-100 text-stone-700 border-stone-200' },
+      { id: 'Sprouted', label: 'Sprouted', icon: '🌱', color: 'bg-lime-50 text-lime-800 border-lime-200' },
+      { id: 'True Leaves', label: 'True Leaves', icon: '🌿', color: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+      { id: 'Ready to Transplant', label: 'Ready to Transplant', icon: '🪴', color: 'bg-forest-tint text-forest border-forest/30' },
+      { id: 'Transplanted', label: 'Transplanted', icon: '✅', color: 'bg-batch-tint text-batch border-batch-border' }
+    ];
 
     const OBSERVATION_TAGS = [
       'New leaves sprouting',
@@ -245,6 +251,23 @@
       'Dormant / no growth',
       'Roots out of pot'
     ];
+
+    const TASK_ICONS = {
+      'Fertilizing': '🌿',
+      'Banana Extract (Liquid)': '🍌',
+      'Eggshell Extract (Calcium)': '🥚',
+      'Epsom Salt (Magnesium)': '🧂',
+      'Chelated Micronutrients': '💧',
+      'Soil Flush': '🚿',
+      'Pest/Scale Inspection': '🔍',
+      'Pest Treatment': '🛡️',
+      'Pruning/Deadheading': '✂️',
+      'Leaf Cleaning/Dusting': '🧽',
+      'Rotating Pot': '🔄',
+      'Repotting Check': '🪴',
+      'Repot': '🪴',
+      'Drought Cycle Check': '☀️'
+    };
 
     function todayISO() {
       const d = new Date();
@@ -572,16 +595,19 @@
         if (!raw) {
           const seed = getSeedData();
           seed.vacations = [];
+          seed.seeds = [];
           localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
           return seed;
         }
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.vacations)) parsed.vacations = [];
+        if (!Array.isArray(parsed.seeds)) parsed.seeds = [];
         return parsed;
       } catch (e) {
         console.error('Failed to load state:', e);
         const seed = getSeedData();
         seed.vacations = [];
+        seed.seeds = [];
         return seed;
       }
     }
@@ -994,7 +1020,7 @@
       });
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
         const active = btn.dataset.tab === currentTab;
-        btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[11px] font-medium transition ${
+        btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition ${
           active ? 'text-forest font-semibold' : 'text-sage-muted'
         }`;
       });
@@ -1012,181 +1038,155 @@
         container.innerHTML = renderCalendarView();
       } else if (currentTab === 'plants') {
         container.innerHTML = renderPlantsView();
+      } else if (currentTab === 'seeds') {
+        container.innerHTML = renderSeedsView();
+      } else if (currentTab === 'guide') {
+        container.innerHTML = renderGuideView();
       } else if (currentTab === 'settings') {
         container.innerHTML = renderSettingsView();
       }
     }
 
     // =========================================================
-    // 6. VIEW: TODAY / QUEUE
+    // 6. VIEW: TODAY / CARE QUEUE
     // =========================================================
-    function renderSuggestionsHTML() {
-      if (pendingSuggestions.length === 0) return '';
-      return `
-        <div class="space-y-3 mb-6">
-          ${pendingSuggestions.map(s => `
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-              <div class="flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">💡</span>
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wide text-amber-800">${escapeHtml(s.plantName)} • Timetable Suggestion</div>
-                  <div class="font-semibold text-sm text-gray-900 mt-0.5">${escapeHtml(s.title)}</div>
-                  <div class="text-xs text-gray-700 mt-0.5">${escapeHtml(s.message)}</div>
-                </div>
+    function renderCategorizedTasks(items) {
+      if (!items.length) return '';
+      const groups = {};
+      items.forEach(item => {
+        const key = item.task.type || 'Other';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      return Object.entries(groups).map(([type, list]) => {
+        const icon = TASK_ICONS[type] || '📋';
+        return `
+          <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between">
+              <div class="flex items-center gap-2 text-xs font-bold text-forest uppercase tracking-wider">
+                <span>${icon}</span>
+                <span>${escapeHtml(type)}</span>
               </div>
-              <div class="flex items-center gap-2 shrink-0 pl-8 sm:pl-0">
-                <button onclick="dismissSuggestion('${s.id}')" class="px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-semibold text-gray-700 hover:bg-gray-50 active:scale-95 transition">Keep Current</button>
-                <button onclick="applySuggestion('${s.id}')" class="px-3 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark active:scale-95 transition shadow-sm">${escapeHtml(s.actionLabel)}</button>
-              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-forest border border-sage-border">${list.length}</span>
             </div>
-          `).join('')}
-        </div>
-      `;
+            <div class="divide-y divide-sage-border">
+              ${list.map(({ plant, task, daysAway }) => {
+                const dueLabel = daysAway < 0
+                  ? `<span class="text-terra font-semibold">${Math.abs(daysAway)}d overdue</span>`
+                  : daysAway === 0
+                    ? `<span class="text-forest font-semibold">Today</span>`
+                    : `<span class="text-sage-muted">In ${daysAway}d (${formatDateShort(task.next_due_date)})</span>`;
+                return `
+                  <div class="p-3.5 flex items-start sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold text-sm text-gray-900">${escapeHtml(plant.name)}</span>
+                        <span class="text-[11px]">${dueLabel}</span>
+                      </div>
+                      ${task.note ? `<p class="text-xs text-sage-muted mt-0.5">${escapeHtml(task.note)}</p>` : ''}
+                    </div>
+                    <button onclick="openCompleteTaskModal('${plant.id}', '${task.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition">
+                      Done
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderQueueView() {
       const today = todayISO();
-      const activePlants = state.plants.filter(p => !p.archived);
+      const activeVac = getVacationForDate(today);
       const batch = getFertilizationBatch();
-      const batchTaskIds = new Set(batch ? batch.items.map(i => i.task.id) : []);
 
       const overdue = [];
-      const dueThisWeek = [];
-      const later = [];
+      const dueSoon = [];
 
-      activePlants.forEach(p => {
-        p.tasks.forEach(t => {
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
           if (t.paused) return;
-          const d = diffDays(t.next_due_date, today);
-          const item = { plant: p, task: t, daysAway: d };
-          if (d < 0) overdue.push(item);
-          else if (d <= 7) dueThisWeek.push(item);
-          else later.push(item);
+          const daysAway = diffDays(t.next_due_date, today);
+          if (daysAway < 0) overdue.push({ plant: p, task: t, daysAway });
+          else if (daysAway <= 7) dueSoon.push({ plant: p, task: t, daysAway });
         });
       });
 
-      overdue.sort((a, b) => a.daysAway - b.daysAway);
-      dueThisWeek.sort((a, b) => a.daysAway - b.daysAway);
+      overdue.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
+      dueSoon.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
 
-      const batchHTML = batch ? `
-        <section class="mb-6 bg-batch-tint border border-batch-border rounded-2xl p-5 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-            <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white text-batch text-xs font-semibold border border-batch-border mb-2">
-                <span>🧪</span> Smart Fertilization Batch
-              </div>
-              <h2 class="font-display font-bold text-xl text-gray-900">
-                ${batch.items.length} plants ready to fertilize together
-              </h2>
-              <p class="text-xs text-gray-600 mt-0.5">
-                Target day: <span class="font-semibold text-batch">${formatDateShort(batch.targetDate)}</span>
-                ${batch.allAligned ? ' • All aligned!' : ` • Within ±${state.settings.clubWindowDays} days window`}
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              ${!batch.allAligned ? `
-                <button onclick="clubFertilizingTasks()" class="px-3.5 py-2.5 rounded-xl bg-white border border-batch-border text-batch text-xs font-semibold hover:bg-sky-50 active:scale-95 transition">
-                  Club Nearby Dates
-                </button>
-              ` : ''}
-              <button onclick="markBatchFertilizeDone()" class="px-4 py-2.5 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-95 active:scale-95 transition shadow-sm">
-                Mark Batch Done
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            ${batch.items.map(({ plant, task, daysAway }) => `
-              <div class="bg-white/90 rounded-xl p-3 border border-batch-border/70 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="font-semibold text-sm text-gray-900 truncate">${escapeHtml(plant.name)}</div>
-                  <div class="text-xs text-gray-500 truncate">${plant.size} • ${escapeHtml(task.note || 'Balanced feed')}</div>
-                </div>
-                <span class="shrink-0 text-xs font-semibold px-2 py-1 rounded-lg ${daysAway < 0 ? 'bg-terra-tint text-terra' : 'bg-sage-soft text-forest'}">
-                  ${daysAway < 0 ? `${Math.abs(daysAway)}d late` : daysAway === 0 ? 'Today' : formatDateShort(task.next_due_date)}
-                </span>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      ` : '';
-
-      const renderTaskCard = ({ plant, task, daysAway }) => {
-        const meta = TASK_META[task.type] || { color: 'bg-sage-soft text-forest border-sage-border', icon: '🌿' };
-        const isLate = daysAway < 0;
-        const isBatchMember = batchTaskIds.has(task.id);
-        return `
-          <div class="bg-white border border-sage-border rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-forest/30 transition shadow-sm">
-            <div class="flex items-start gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 border ${meta.color}">
-                ${meta.icon}
-              </div>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-semibold text-sm text-gray-900 truncate">${escapeHtml(plant.name)}</span>
-                  ${isBatchMember ? '<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-batch-tint text-batch">Batch</span>' : ''}
-                </div>
-                <div class="text-xs font-medium text-forest mt-0.5">${escapeHtml(task.type)} <span class="text-sage-muted font-normal">• every ${task.base_interval_days}d</span></div>
-                <div class="text-xs text-sage-muted mt-0.5 truncate">${escapeHtml(task.note || '')}</div>
-              </div>
-            </div>
-            <div class="flex flex-col items-end gap-2 shrink-0">
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isLate ? 'bg-terra-tint text-terra' : daysAway === 0 ? 'bg-forest-tint text-forest' : 'bg-sage-soft text-sage-muted'}">
-                ${isLate ? `${Math.abs(daysAway)}d overdue` : daysAway === 0 ? 'Due Today' : `In ${daysAway}d`}
-              </span>
-              <button onclick="openCompleteTaskModal('${plant.id}', '${task.id}')" class="px-3.5 py-1.5 rounded-xl bg-forest hover:bg-forest-dark text-white text-xs font-semibold active:scale-95 transition">
-                Done
-              </button>
-            </div>
-          </div>
-        `;
-      };
-
-      return `
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      const vacationBanner = activeVac ? `
+        <div class="mb-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-sage-muted">${new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest mt-0.5">Care Queue</h2>
-          </div>
-          <div class="text-xs text-sage-muted">
-            <span class="font-semibold text-forest">${activePlants.length}</span> active plants • <span class="font-semibold text-terra">${overdue.length}</span> overdue • <span class="font-semibold text-forest">${dueThisWeek.length}</span> due this week
+            <div class="text-sm font-bold text-amber-900">🏖️ Vacation Mode Active: ${escapeHtml(activeVac.label)}</div>
+            <p class="text-xs text-amber-800 mt-0.5">Watering only through ${formatDateShort(activeVac.end)}. Non-watering care tasks are shifted forward.</p>
           </div>
         </div>
+      ` : '';
 
-        ${(() => {
-          const activeVac = getVacationForDate(today);
-          if (!activeVac) return '';
-          return `
-            <div class="mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm">
-              <div class="flex items-start gap-3">
-                <span class="text-xl leading-none mt-0.5">🏖️</span>
-                <div>
-                  <div class="text-xs font-semibold uppercase tracking-wide text-amber-800">Vacation Mode Active • ${escapeHtml(activeVac.label)}</div>
-                  <div class="text-xs text-gray-700 mt-0.5">${formatDateShort(activeVac.start)} – ${formatDateShort(activeVac.end)}: Plants are on <b>watering only</b>. Non-watering care tasks have been paused/shifted until ${formatDateShort(addDaysISO(activeVac.end, 1))}.</div>
-                </div>
+      const suggestionsHTML = pendingSuggestions.length > 0 ? `
+        <div class="mb-5 space-y-2.5">
+          ${pendingSuggestions.map(s => `
+            <div class="bg-terra-tint border border-terra/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div>
+                <div class="text-xs font-bold text-terra uppercase tracking-wider">Suggested Timetable Update • ${escapeHtml(s.plantName)}</div>
+                <div class="text-sm font-semibold text-gray-900 mt-0.5">${escapeHtml(s.title)}</div>
+                <p class="text-xs text-gray-700 mt-0.5">${escapeHtml(s.message)}</p>
               </div>
-              <button onclick="setTab('settings')" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100 transition">Manage</button>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="applySuggestion('${s.id}')" class="px-3 py-1.5 rounded-xl bg-terra text-white text-xs font-semibold hover:opacity-90">${escapeHtml(s.actionLabel)}</button>
+                <button onclick="dismissSuggestion('${s.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-sage-border text-gray-700 text-xs font-semibold">Keep Current</button>
+              </div>
             </div>
-          `;
-        })()}
+          `).join('')}
+        </div>
+      ` : '';
 
-        ${renderSuggestionsHTML()}
+      const batchHTML = batch ? `
+        <div class="mb-5 bg-batch-tint border border-batch-border rounded-2xl p-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-batch uppercase tracking-wider">Smart Fertilization Batch</div>
+              <div class="text-sm font-bold text-gray-900 mt-0.5">${batch.items.length} plants due within ±${state.settings.clubWindowDays || 7} days (${formatDateShort(batch.targetDate)})</div>
+              <p class="text-xs text-gray-700 mt-1">${batch.items.map(i => escapeHtml(i.plant.name)).join(', ')}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              ${!batch.allAligned ? `<button onclick="clubFertilizingTasks()" class="px-3 py-2 rounded-xl bg-white border border-batch-border text-batch text-xs font-semibold hover:bg-white/80">Club to ${formatDateShort(batch.targetDate)}</button>` : ''}
+              <button onclick="markBatchFertilizeDone()" class="px-3 py-2 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-90">Mark Batch Done</button>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="mb-5">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Care Queue</h2>
+          <p class="text-xs text-sage-muted mt-0.5">${overdue.length} overdue • ${dueSoon.length} due in the next 7 days</p>
+        </div>
+
+        ${vacationBanner}
+        ${suggestionsHTML}
         ${batchHTML}
 
         ${overdue.length > 0 ? `
-          <section class="mb-6">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-terra mb-3 flex items-center gap-1.5">
-              <span>●</span> Overdue (${overdue.length})
-            </h3>
-            <div class="space-y-2.5">${overdue.map(renderTaskCard).join('')}</div>
+          <section class="mb-6 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terra">Overdue (${overdue.length})</h3>
+            ${renderCategorizedTasks(overdue)}
           </section>
         ` : ''}
 
-        <section class="mb-6">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-sage-muted mb-3">Due This Week (${dueThisWeek.length})</h3>
-          ${dueThisWeek.length > 0
-            ? `<div class="space-y-2.5">${dueThisWeek.map(renderTaskCard).join('')}</div>`
-            : `<div class="bg-white border border-sage-border rounded-2xl p-8 text-center text-sm text-sage-muted">All caught up for the week! 🌿</div>`
+        <section class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest">Due This Week (${dueSoon.length})</h3>
+          ${dueSoon.length > 0
+            ? renderCategorizedTasks(dueSoon)
+            : `<div class="bg-white border border-sage-border rounded-2xl p-8 text-center shadow-sm">
+                <div class="text-3xl mb-2">🌿</div>
+                <p class="text-sm font-semibold text-gray-800">All caught up for the week!</p>
+                <p class="text-xs text-sage-muted mt-1">Check the Calendar or log an observation on any plant.</p>
+              </div>`
           }
         </section>
       `;
@@ -1200,135 +1200,105 @@
       render();
     }
 
-    function selectCalendarDay(dateStr) {
+    function selectCalendarDate(dateStr) {
       selectedCalendarDate = dateStr;
       render();
     }
 
     function renderCalendarView() {
-      const now = new Date();
-      const viewDate = new Date(now.getFullYear(), now.getMonth() + calendarMonthOffset, 1);
-      const year = viewDate.getFullYear();
-      const month = viewDate.getMonth();
-      const monthName = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
-      const firstDayIdx = new Date(year, month, 1).getDay();
+      const base = new Date();
+      base.setDate(1);
+      base.setMonth(base.getMonth() + calendarMonthOffset);
+      const year = base.getFullYear();
+      const month = base.getMonth();
+      const monthName = base.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
       const today = todayISO();
 
-      // Map tasks by date
-      const taskMap = {};
+      const tasksByDate = {};
       state.plants.filter(p => !p.archived).forEach(p => {
-        p.tasks.forEach(t => {
-          if (t.paused) return;
-          if (!taskMap[t.next_due_date]) taskMap[t.next_due_date] = [];
-          taskMap[t.next_due_date].push({ plant: p, task: t });
+        (p.tasks || []).forEach(t => {
+          if (t.paused || !t.next_due_date) return;
+          if (!tasksByDate[t.next_due_date]) tasksByDate[t.next_due_date] = [];
+          tasksByDate[t.next_due_date].push({ plant: p, task: t, daysAway: diffDays(t.next_due_date, today) });
         });
       });
 
       const cells = [];
-      for (let i = 0; i < firstDayIdx; i++) cells.push('<div class="h-14 md:h-20"></div>');
-
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        cells.push('<div class="h-14 md:h-16"></div>');
+      }
       for (let day = 1; day <= daysInMonth; day++) {
         const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        const items = taskMap[dStr] || [];
-        const fertCount = items.filter(x => x.task.type === 'Fertilizing').length;
+        const list = tasksByDate[dStr] || [];
+        const vac = getVacationForDate(dStr);
         const isSelected = dStr === selectedCalendarDate;
         const isToday = dStr === today;
-        const isVac = isVacationDate(dStr);
-
         cells.push(`
-          <button onclick="selectCalendarDay('${dStr}')" class="h-14 md:h-20 rounded-xl p-1.5 border text-left flex flex-col justify-between transition ${
+          <button onclick="selectCalendarDate('${dStr}')" class="h-14 md:h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${
             isSelected
-              ? 'bg-forest-tint border-forest ring-1 ring-forest'
-              : isVac
-                ? 'bg-amber-50 border-amber-200 hover:border-amber-400'
-                : 'bg-white border-sage-border hover:border-forest/40'
+              ? 'border-forest bg-forest-tint ring-1 ring-forest'
+              : vac
+                ? 'border-amber-200 bg-amber-50'
+                : 'border-sage-border bg-white hover:bg-sage-soft/60'
           }">
             <div class="flex items-center justify-between w-full">
-              <span class="text-xs font-semibold ${isToday ? 'w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center' : 'text-gray-700'}">${day}</span>
-              ${isVac ? '<span class="text-[10px]" title="Vacation (watering only)">🏖️</span>' : ''}
+              <span class="text-xs font-semibold ${isToday ? 'text-white bg-forest rounded-full w-5 h-5 flex items-center justify-center' : 'text-gray-800'}">${day}</span>
+              ${vac ? '<span class="text-[10px]">🏖️</span>' : ''}
             </div>
-            <div class="flex flex-wrap gap-1 items-center">
-              ${fertCount >= 2 ? `<span class="text-[9px] font-bold px-1 py-0.5 rounded bg-batch text-white">Batch ${fertCount}</span>` : ''}
-              ${items.slice(0, 4).map(x => {
-                const dot = (TASK_META[x.task.type] || {}).dot || '#2d5a43';
-                return `<span class="w-1.5 h-1.5 rounded-full" style="background:${dot}"></span>`;
-              }).join('')}
-              ${items.length > 4 ? `<span class="text-[9px] text-sage-muted">+${items.length - 4}</span>` : ''}
-            </div>
+            ${list.length > 0 ? `<div class="text-[10px] font-bold text-forest bg-sage-soft px-1.5 py-0.5 rounded-md w-fit">${list.length} task${list.length === 1 ? '' : 's'}</div>` : ''}
           </button>
         `);
       }
 
-      const dayTasks = taskMap[selectedCalendarDate] || [];
+      const selectedTasks = tasksByDate[selectedCalendarDate] || [];
       const selectedVac = getVacationForDate(selectedCalendarDate);
 
       return `
-        <div class="mb-6 flex items-center justify-between">
+        <div class="mb-5 flex items-center justify-between gap-3">
           <div>
-            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Care Calendar</h2>
-            <p class="text-xs text-sage-muted mt-0.5">Tap any date to inspect scheduled tasks</p>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Calendar</h2>
+            <p class="text-xs text-sage-muted mt-0.5">Tap any date to inspect scheduled care tasks</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-white border border-sage-border flex items-center justify-center hover:bg-sage-soft">‹</button>
-            <span class="text-sm font-semibold min-w-[120px] text-center">${monthName}</span>
-            <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-white border border-sage-border flex items-center justify-center hover:bg-sage-soft">›</button>
+            <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-xl border border-sage-border bg-white text-sm font-bold hover:bg-sage-soft">‹</button>
+            <span class="text-xs sm:text-sm font-semibold text-gray-800 min-w-[120px] text-center">${monthName}</span>
+            <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-xl border border-sage-border bg-white text-sm font-bold hover:bg-sage-soft">›</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-sage-muted mb-2">
-          <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        <div class="bg-white border border-sage-border rounded-2xl p-3 md:p-4 shadow-sm mb-5">
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-sage-muted mb-2">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+            ${cells.join('')}
+          </div>
         </div>
-        <div class="grid grid-cols-7 gap-1.5 mb-6">${cells.join('')}</div>
 
-        <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
-          <h3 class="font-semibold text-sm text-forest mb-3">Tasks for ${formatDateShort(selectedCalendarDate)} (${dayTasks.length})</h3>
-          ${selectedVac ? `<div class="mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium">🏖️ ${escapeHtml(selectedVac.label)} (${formatDateShort(selectedVac.start)} – ${formatDateShort(selectedVac.end)}) — Watering only. No other care tasks scheduled.</div>` : ''}
-          ${dayTasks.length === 0
-            ? '<p class="text-xs text-sage-muted">No non-watering care tasks scheduled for this date.</p>'
-            : `<div class="space-y-2.5">${dayTasks.map(({ plant, task }) => {
-                const meta = TASK_META[task.type] || { icon: '🌿', color: 'bg-sage-soft text-forest' };
-                return `
-                  <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-sage-bg border border-sage-border">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <span class="text-lg">${meta.icon}</span>
-                      <div class="min-w-0">
-                        <div class="font-semibold text-sm truncate">${escapeHtml(plant.name)}</div>
-                        <div class="text-xs text-sage-muted">${escapeHtml(task.type)}</div>
-                      </div>
-                    </div>
-                    <button onclick="openCompleteTaskModal('${plant.id}', '${task.id}')" class="px-3 py-1.5 rounded-lg bg-forest text-white text-xs font-semibold">Done</button>
-                  </div>
-                `;
-              }).join('')}</div>`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-forest">${formatDateShort(selectedCalendarDate)} (${selectedTasks.length})</h3>
+            ${selectedVac ? `<span class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">🏖️ ${escapeHtml(selectedVac.label)}</span>` : ''}
+          </div>
+          ${selectedTasks.length > 0
+            ? renderCategorizedTasks(selectedTasks)
+            : `<div class="bg-white border border-sage-border rounded-2xl p-6 text-center text-xs text-sage-muted">No care tasks scheduled for ${formatDateShort(selectedCalendarDate)}.</div>`
           }
         </div>
       `;
     }
 
     // =========================================================
-    // 8. VIEW: MY PLANTS
+    // 8. VIEW: MY PLANTS (FILTERABLE LIST)
     // =========================================================
-    function toggleShowArchived() {
-      state.settings.showArchived = !state.settings.showArchived;
-      saveState();
-      render();
-    }
-
-    function updatePlantsFilter(key, value) {
+    function setPlantsFilter(key, value) {
       plantsFilter[key] = value;
       render();
-      if (key === 'search') {
-        const input = document.getElementById('plants-search-input');
-        if (input) {
-          input.focus();
-          const len = input.value.length;
-          input.setSelectionRange(len, len);
-        }
-      }
     }
 
-    function resetPlantsFilter() {
+    function clearPlantsFilters() {
       plantsFilter = { search: '', category: 'All', size: 'All', location: 'All', groupBySpecies: plantsFilter.groupBySpecies };
       render();
     }
@@ -1338,159 +1308,524 @@
       render();
     }
 
+    function toggleShowArchived() {
+      state.settings.showArchived = !state.settings.showArchived;
+      saveState();
+      render();
+    }
+
     function duplicatePlant(plantId) {
       const orig = state.plants.find(p => p.id === plantId);
       if (!orig) return;
-      const clonedTasks = (orig.tasks || []).map(t => ({
-        ...t,
-        id: uid('task'),
-        last_completed_date: null
-      }));
-      const newPlant = {
+      const clone = {
+        ...JSON.parse(JSON.stringify(orig)),
         id: uid('p'),
-        name: `${orig.name} #2`,
-        species: orig.species || '',
-        category: orig.category,
-        size: orig.size,
-        location: orig.location || LOCATIONS[0],
+        name: `${orig.name} (Copy)`,
         dateAdded: todayISO(),
         archived: false,
-        tasks: clonedTasks,
+        tasks: (orig.tasks || []).map(t => ({ ...t, id: uid('task'), last_completed_date: null })),
         logs: [{ id: uid('log'), date: todayISO(), kind: 'system', text: `Duplicated from ${orig.name}.`, tags: [] }]
       };
-      state.plants.unshift(newPlant);
+      state.plants.unshift(clone);
       saveState();
-      showToast(`Duplicated ${orig.name}! Update the pot label if needed.`, 'info');
       render();
-      openEditPlantModal(newPlant.id);
+      openEditPlantModal(clone.id);
+    }
+
+    function renderPlantRow(p) {
+      const activeTasks = (p.tasks || []).filter(t => !t.paused).length;
+      return `
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${p.archived ? 'opacity-60' : ''}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-semibold text-sm text-gray-900">${escapeHtml(p.name)}</h4>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-soft text-forest">${escapeHtml(p.category)}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-sage-border text-gray-600">${escapeHtml(p.size)}</span>
+              ${p.archived ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">Archived</span>' : ''}
+            </div>
+            ${p.species ? `<p class="text-xs text-sage-muted italic mt-0.5 truncate">${escapeHtml(p.species)}</p>` : ''}
+            <p class="text-[11px] text-gray-500 mt-1 truncate">📍 ${escapeHtml(p.location || 'No location')} • ${activeTasks} active task${activeTasks === 1 ? '' : 's'}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${!p.archived ? `
+              <button onclick="openPhotoAnalyzeModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-batch-tint text-batch text-[11px] font-semibold hover:opacity-80">📷 Scan</button>
+              <button onclick="openObservationModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-tint text-forest text-[11px] font-semibold hover:bg-forest hover:text-white transition">+ Observe</button>
+              <button onclick="duplicatePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Duplicate</button>
+              <button onclick="openEditPlantModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Edit</button>
+              <button onclick="openHistoryModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">History</button>
+              <button onclick="archivePlant('${p.id}')" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-terra hover:bg-terra-tint">Archive</button>
+            ` : `
+              <button onclick="restorePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest text-white text-[11px] font-semibold">Restore</button>
+              <button onclick="deletePlantPermanently('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-[11px] font-semibold">Delete</button>
+            `}
+          </div>
+        </div>
+      `;
     }
 
     function renderPlantsView() {
-      const showArch = state.settings.showArchived;
-      const baseList = state.plants.filter(p => showArch ? p.archived : !p.archived);
-      const archCount = state.plants.filter(p => p.archived).length;
-      const searchLower = plantsFilter.search.trim().toLowerCase();
-
-      const uniqueLocations = Array.from(new Set([...LOCATIONS, ...state.plants.map(p => p.location).filter(Boolean)]));
-
-      const filteredList = baseList.filter(p => {
+      const showArchived = Boolean(state.settings.showArchived);
+      const q = (plantsFilter.search || '').toLowerCase().trim();
+      const filtered = state.plants.filter(p => {
+        if (!showArchived && p.archived) return false;
         if (plantsFilter.category !== 'All' && p.category !== plantsFilter.category) return false;
         if (plantsFilter.size !== 'All' && p.size !== plantsFilter.size) return false;
         if (plantsFilter.location !== 'All' && p.location !== plantsFilter.location) return false;
-        if (searchLower) {
-          const hay = `${p.name} ${p.species || ''} ${p.category} ${p.location || ''}`.toLowerCase();
-          if (!hay.includes(searchLower)) return false;
+        if (q) {
+          const hay = `${p.name} ${p.species || ''} ${p.location || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      const hasActiveFilters = plantsFilter.search.trim() !== '' || plantsFilter.category !== 'All' || plantsFilter.size !== 'All' || plantsFilter.location !== 'All';
+      const listHTML = (() => {
+        if (!filtered.length) {
+          return `<div class="bg-white border border-sage-border rounded-2xl p-8 text-center text-xs text-sage-muted">No plants match your current filters.</div>`;
+        }
+        if (plantsFilter.groupBySpecies) {
+          const groups = {};
+          filtered.forEach(p => {
+            const key = (p.species || p.category || 'Other').trim();
+            if (!groups[key]) groups[key] = [];
+            groups[key].push(p);
+          });
+          return Object.entries(groups).map(([species, list]) => `
+            <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm mb-3">
+              <div class="px-4 py-2 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between">
+                <span class="text-xs font-bold text-forest">${escapeHtml(species)}</span>
+                <span class="text-[11px] font-semibold text-sage-muted">${list.length} plant${list.length === 1 ? '' : 's'}</span>
+              </div>
+              <div class="divide-y divide-sage-border">
+                ${list.map(renderPlantRow).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+        return `<div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm divide-y divide-sage-border">${filtered.map(renderPlantRow).join('')}</div>`;
+      })();
 
       return `
         <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">My Plants</h2>
-            <p class="text-xs text-sage-muted mt-0.5">
-              Showing <span class="font-semibold text-forest">${filteredList.length}</span> of ${baseList.length} ${showArch ? 'archived' : 'active'} plants
-            </p>
+            <p class="text-xs text-sage-muted mt-0.5">${filtered.length} shown</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleGroupBySpecies()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${plantsFilter.groupBySpecies ? 'bg-batch text-white border-batch' : 'bg-white border-sage-border text-sage-muted hover:text-forest'}">
-              ${plantsFilter.groupBySpecies ? 'Grouped by Species' : 'Group by Species'}
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleGroupBySpecies()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${plantsFilter.groupBySpecies ? 'bg-forest text-white border-forest' : 'bg-white border-sage-border text-gray-700 hover:bg-sage-soft'}">
+              ${plantsFilter.groupBySpecies ? '✓ Grouped by Species' : 'Group by Species'}
             </button>
-            ${archCount > 0 || showArch ? `
-              <button onclick="toggleShowArchived()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${showArch ? 'bg-forest text-white border-forest' : 'bg-white border-sage-border text-sage-muted'}">
-                ${showArch ? 'Viewing Archived' : `Archived (${archCount})`}
-              </button>
-            ` : ''}
-            <button onclick="openAddPlantModal()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm hover:bg-forest-dark">+ Add Plant</button>
+            <button onclick="toggleShowArchived()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${showArchived ? 'bg-gray-800 text-white border-gray-800' : 'bg-white border-sage-border text-gray-700 hover:bg-sage-soft'}">
+              ${showArchived ? 'Hide Archived' : 'Show Archived'}
+            </button>
           </div>
         </div>
 
-        ${filteredList.length === 0
+        <div class="bg-white border border-sage-border rounded-2xl p-3.5 shadow-sm mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="text" value="${escapeHtml(plantsFilter.search)}" oninput="setPlantsFilter('search', this.value)" placeholder="Search name or species..." class="px-3 py-2 rounded-xl border border-sage-border text-xs focus:outline-none focus:ring-2 focus:ring-forest" />
+          <select onchange="setPlantsFilter('category', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Categories</option>
+            ${CATEGORIES.map(c => `<option value="${c}" ${plantsFilter.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <select onchange="setPlantsFilter('size', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Sizes</option>
+            ${SIZES.map(s => `<option value="${s}" ${plantsFilter.size === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <select onchange="setPlantsFilter('location', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Locations</option>
+            ${LOCATIONS.map(loc => `<option value="${escapeHtml(loc)}" ${plantsFilter.location === loc ? 'selected' : ''}>${escapeHtml(loc)}</option>`).join('')}
+          </select>
+          <button onclick="clearPlantsFilters()" class="px-3 py-2 rounded-xl bg-sage-soft text-forest text-xs font-semibold hover:bg-sage-border">Clear Filters</button>
+        </div>
+
+        ${listHTML}
+      `;
+    }
+
+    // =========================================================
+    // 8b. VIEW: SEEDS & GERMINATION TRACKER
+    // =========================================================
+    function getSeedHealthStatus(seed) {
+      if (seed.stage === 'Transplanted') return { label: 'Graduated', cls: 'bg-batch-tint text-batch' };
+      const daysElapsed = Math.max(0, diffDays(todayISO(), seed.sownDate));
+      const expected = Number(seed.expectedGermDays) || 14;
+      if (seed.stage === 'Sown') {
+        if (daysElapsed > expected) return { label: `Overdue (${daysElapsed - expected}d past)`, cls: 'bg-terra-tint text-terra' };
+        if (daysElapsed >= Math.max(1, expected - 2)) return { label: 'Due soon', cls: 'bg-amber-50 text-amber-800' };
+        return { label: 'Germinating', cls: 'bg-sage-soft text-forest' };
+      }
+      return { label: 'Growing well', cls: 'bg-emerald-50 text-emerald-800' };
+    }
+
+    function renderSeedsView() {
+      const seeds = state.seeds || [];
+      const activeCount = seeds.filter(s => s.stage !== 'Transplanted').length;
+      const overdueCount = seeds.filter(s => s.stage === 'Sown' && diffDays(todayISO(), s.sownDate) > (Number(s.expectedGermDays) || 14)).length;
+
+      return `
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Seed Tracker</h2>
+            <p class="text-xs text-sage-muted mt-0.5">
+              <span class="font-semibold text-forest">${activeCount}</span> active batch${activeCount === 1 ? '' : 'es'}
+              ${overdueCount > 0 ? ` • <span class="font-semibold text-terra">${overdueCount} overdue for sprouting</span>` : ''}
+            </p>
+          </div>
+          <button onclick="openAddSeedModal()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm hover:bg-forest-dark">+ Sow Seeds</button>
+        </div>
+
+        ${seeds.length === 0
           ? `<div class="bg-white border border-sage-border rounded-2xl p-10 text-center shadow-sm">
-              <p class="text-sm font-medium text-gray-700">No plants match your current filters.</p>
-              <button onclick="resetPlantsFilter()" class="mt-3 px-4 py-2 rounded-xl bg-sage-soft text-forest text-xs font-semibold hover:bg-sage-border transition">Reset Filters</button>
+              <div class="text-3xl mb-2">🌱</div>
+              <p class="text-sm font-medium text-gray-700">No seeds being tracked yet.</p>
+              <p class="text-xs text-sage-muted mt-1">Record newly sown seeds to monitor germination timelines and growth progress.</p>
+              <button onclick="openAddSeedModal()" class="mt-4 px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm hover:bg-forest-dark">+ Sow Your First Seed Batch</button>
             </div>`
-          : `<div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm divide-y divide-sage-border">
-              <div class="hidden md:grid grid-cols-12 gap-3 px-4 py-2.5 bg-sage-soft/70 text-[11px] font-bold uppercase tracking-wider text-sage-muted">
-                <div class="col-span-4">Plant</div>
-                <div class="col-span-2">Category / Size</div>
-                <div class="col-span-3">Next Care Task</div>
-                <div class="col-span-3 text-right">Actions</div>
-              </div>
-              ${(() => {
-                const renderRow = (p) => {
-                  const nextTask = [...p.tasks].filter(t => !t.paused).sort((a, b) => a.next_due_date.localeCompare(b.next_due_date))[0];
-                  return `
-                    <div class="p-4 md:py-3.5 md:px-4 grid grid-cols-1 md:grid-cols-12 gap-3 md:items-center hover:bg-sage-bg/60 transition">
-                      <!-- Plant Info -->
-                      <div class="md:col-span-4 min-w-0">
-                        <div class="flex items-center gap-2">
-                          <h3 class="font-display font-bold text-base text-gray-900 truncate">${escapeHtml(p.name)}</h3>
-                          <span class="md:hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-soft text-forest shrink-0">${escapeHtml(p.category)}</span>
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${seeds.map(s => {
+                const stageIdx = Math.max(0, SEED_STAGES.findIndex(st => st.id === s.stage));
+                const stageMeta = SEED_STAGES[stageIdx] || SEED_STAGES[0];
+                const daysElapsed = Math.max(0, diffDays(todayISO(), s.sownDate));
+                const health = getSeedHealthStatus(s);
+                const progressPct = Math.round(((stageIdx + 1) / SEED_STAGES.length) * 100);
+                return `
+                  <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <h3 class="font-display font-bold text-base text-gray-900 truncate">${escapeHtml(s.name)}</h3>
+                          <p class="text-xs text-sage-muted italic truncate">${escapeHtml(s.species || s.category)}</p>
                         </div>
-                        <p class="text-xs text-sage-muted italic truncate">${escapeHtml(p.species || p.category)}</p>
-                        ${p.location ? `<p class="text-[11px] text-gray-500 truncate mt-0.5">📍 ${escapeHtml(p.location)}</p>` : ''}
+                        <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full ${health.cls}">${health.label}</span>
                       </div>
 
-                      <!-- Category & Size -->
-                      <div class="hidden md:flex md:col-span-2 flex-col items-start gap-1">
-                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-soft text-forest">${escapeHtml(p.category)}</span>
-                        <span class="text-[11px] text-gray-600">Size: <b>${p.size}</b></span>
+                      <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-gray-600">
+                        <span class="px-2 py-0.5 rounded-lg border ${stageMeta.color} font-semibold">${stageMeta.icon} ${escapeHtml(stageMeta.label)}</span>
+                        <span>Sown: <b>${formatDateShort(s.sownDate)}</b> (${daysElapsed}d ago)</span>
+                        <span>• Expected sprout: <b>${s.expectedGermDays}d</b></span>
                       </div>
 
-                      <!-- Next Task -->
-                      <div class="md:col-span-3 min-w-0">
-                        ${nextTask ? `
-                          <div class="flex items-center justify-between md:justify-start gap-2 text-xs bg-sage-bg md:bg-transparent px-3 py-2 md:p-0 rounded-xl border border-sage-border md:border-0">
-                            <span class="truncate font-medium text-gray-800">${(TASK_META[nextTask.type] || {}).icon || '🌿'} ${escapeHtml(nextTask.type)}</span>
-                            <span class="shrink-0 text-[11px] font-semibold text-forest bg-forest-tint px-2 py-0.5 rounded-full">${formatDateShort(nextTask.next_due_date)}</span>
-                          </div>
-                        ` : `<span class="text-xs text-sage-muted">No active tasks</span>`}
+                      <div class="mt-3">
+                        <div class="w-full h-1.5 bg-sage-soft rounded-full overflow-hidden">
+                          <div class="h-full bg-forest rounded-full transition-all" style="width:${progressPct}%"></div>
+                        </div>
+                        <div class="mt-1 flex justify-between text-[10px] text-sage-muted">
+                          <span>Sown</span>
+                          <span>Sprouted</span>
+                          <span>True Leaves</span>
+                          <span>Ready</span>
+                        </div>
                       </div>
 
-                      <!-- Actions -->
-                      <div class="md:col-span-3 flex flex-wrap items-center md:justify-end gap-1.5">
-                        ${!p.archived ? `
-                          <button onclick="openPhotoAnalyzeModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-batch-tint text-batch border border-batch-border text-[11px] font-semibold hover:bg-batch hover:text-white transition">📷 Scan</button>
-                          <button onclick="openObservationModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-tint text-forest text-[11px] font-semibold hover:bg-forest hover:text-white transition">+ Obs</button>
-                          <button onclick="openEditPlantModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Edit</button>
-                          <button onclick="duplicatePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft" title="Duplicate plant with same species & schedule">Duplicate</button>
-                        ` : `
-                          <button onclick="restorePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest text-white text-[11px] font-semibold">Restore</button>
-                        `}
-                        <button onclick="openHistoryModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Log (${p.logs.length})</button>
-                        ${!p.archived
-                          ? `<button onclick="archivePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-terra hover:bg-terra-tint">Archive</button>`
-                          : `<button onclick="deletePlantPermanently('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-red-200 bg-white text-[11px] font-semibold text-red-600 hover:bg-red-50">Delete</button>`
-                        }
-                      </div>
+                      ${s.location ? `<p class="text-[11px] text-gray-500 mt-2 truncate">📍 ${escapeHtml(s.location)}</p>` : ''}
+                      ${s.notes ? `<p class="text-xs text-gray-700 mt-2 bg-sage-bg px-3 py-2 rounded-xl border border-sage-border">${escapeHtml(s.notes)}</p>` : ''}
                     </div>
-                  `;
-                };
 
-                if (!plantsFilter.groupBySpecies) {
-                  return filteredList.map(renderRow).join('');
-                }
-
-                const groups = {};
-                filteredList.forEach(p => {
-                  const key = (p.species || p.category || 'Other').split('•')[0].trim();
-                  if (!groups[key]) groups[key] = [];
-                  groups[key].push(p);
-                });
-
-                return Object.keys(groups).sort().map(speciesKey => `
-                  <div class="px-4 py-2 bg-batch-tint/50 border-t border-b border-batch-border/60 flex items-center justify-between">
-                    <span class="text-xs font-bold text-batch">${escapeHtml(speciesKey)}</span>
-                    <span class="text-[11px] font-semibold text-batch bg-white px-2 py-0.5 rounded-full border border-batch-border/60">${groups[speciesKey].length} ${groups[speciesKey].length === 1 ? 'plant' : 'plants'}</span>
+                    <div class="pt-2 border-t border-sage-border flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5">
+                        ${s.stage !== 'Transplanted' ? `
+                          <button onclick="openSeedLogModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-tint text-forest text-[11px] font-semibold hover:bg-forest hover:text-white transition">+ Log Growth</button>
+                          <button onclick="advanceSeedStage('${s.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Next Stage →</button>
+                        ` : ''}
+                        ${s.stage === 'Ready to Transplant' ? `
+                          <button onclick="graduateSeedToPlant('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-batch text-white text-[11px] font-semibold hover:opacity-90">Graduate to Plant</button>
+                        ` : ''}
+                      </div>
+                      <button onclick="deleteSeed('${s.id}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-terra hover:bg-terra-tint">Remove</button>
+                    </div>
                   </div>
-                  ${groups[speciesKey].map(renderRow).join('')}
-                `).join('');
-              })()}
+                `;
+              }).join('')}
             </div>`
         }
+      `;
+    }
+
+    function openAddSeedModal() {
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl text-forest">Sow New Seeds</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitAddSeed(event)" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Seed Name *</label>
+            <input name="name" required placeholder="e.g., Cherry Tomato Seeds" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
+            <input name="species" placeholder="e.g., Solanum lycopersicum" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
+              <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Expected Germ. (Days)</label>
+              <input type="number" name="expectedGermDays" min="1" max="180" value="10" required class="w-full px-3 py-2.5 rounded-xl border border-sage-border text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Sown Date</label>
+              <input type="date" name="sownDate" value="${todayISO()}" required class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Location</label>
+              <select name="location" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${LOCATIONS.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes (medium, count, etc.)</label>
+            <textarea name="notes" rows="2" placeholder="e.g., 6 seeds in cocopeat tray, covered lightly." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm">Save Seed Batch</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddSeed(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!Array.isArray(state.seeds)) state.seeds = [];
+      const newSeed = {
+        id: uid('seed'),
+        name: fd.get('name').trim(),
+        species: (fd.get('species') || '').trim(),
+        category: fd.get('category'),
+        sownDate: fd.get('sownDate'),
+        expectedGermDays: Number(fd.get('expectedGermDays')) || 10,
+        location: fd.get('location'),
+        notes: (fd.get('notes') || '').trim(),
+        stage: 'Sown',
+        logs: [{ id: uid('slog'), date: fd.get('sownDate'), text: 'Seeds sown.' }]
+      };
+      state.seeds.unshift(newSeed);
+      saveState();
+      closeModal();
+      showToast(`Started tracking ${newSeed.name}!`);
+      render();
+    }
+
+    function advanceSeedStage(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const idx = SEED_STAGES.findIndex(st => st.id === seed.stage);
+      if (idx >= 0 && idx < SEED_STAGES.length - 1) {
+        const nextStage = SEED_STAGES[idx + 1].id;
+        seed.stage = nextStage;
+        seed.logs = seed.logs || [];
+        seed.logs.unshift({ id: uid('slog'), date: todayISO(), text: `Moved to stage: ${nextStage}.` });
+        saveState();
+        showToast(`${seed.name} → ${nextStage}!`, 'info');
+        render();
+      }
+    }
+
+    function openSeedLogModal(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">Growth Log</h3>
+            <p class="text-xs text-sage-muted">${escapeHtml(seed.name)} • Stage: ${escapeHtml(seed.stage)}</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitSeedLog(event, '${seed.id}')" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Update Stage</label>
+            <select name="stage" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+              ${SEED_STAGES.map(st => `<option value="${st.id}" ${st.id === seed.stage ? 'selected' : ''}>${st.icon} ${st.label}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Growth Observation *</label>
+            <textarea name="text" required rows="2" placeholder="e.g., 3 out of 6 seeds sprouted, looking sturdy and green." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-sage-border text-sm font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-forest text-white text-sm font-semibold">Save Update</button>
+          </div>
+        </form>
+        ${(seed.logs || []).length > 0 ? `
+          <div class="px-5 pb-5 space-y-2 max-h-48 overflow-y-auto border-t border-sage-border pt-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">History</div>
+            ${seed.logs.map(l => `
+              <div class="text-xs bg-sage-bg px-3 py-2 rounded-xl border border-sage-border">
+                <span class="font-semibold text-forest">${formatDateShort(l.date)}:</span> ${escapeHtml(l.text)}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `);
+    }
+
+    function submitSeedLog(e, seedId) {
+      e.preventDefault();
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const fd = new FormData(e.target);
+      seed.stage = fd.get('stage');
+      seed.logs = seed.logs || [];
+      seed.logs.unshift({
+        id: uid('slog'),
+        date: todayISO(),
+        text: fd.get('text').trim()
+      });
+      saveState();
+      closeModal();
+      showToast('Seed growth update saved!');
+      render();
+    }
+
+    function graduateSeedToPlant(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const newPlant = {
+        id: uid('p'),
+        name: seed.name.replace(/\s*seeds?\s*$/i, '').trim() || seed.name,
+        species: seed.species || '',
+        category: seed.category,
+        size: 'Small',
+        location: seed.location || LOCATIONS[0],
+        dateAdded: todayISO(),
+        archived: false,
+        tasks: createDefaultTasks(seed.category, 'Small', 0),
+        logs: [{ id: uid('log'), date: todayISO(), kind: 'system', text: `Graduated from Seed Tracker (sown ${formatDateShort(seed.sownDate)}).`, tags: ['New leaves sprouting'] }]
+      };
+      state.plants.unshift(newPlant);
+      seed.stage = 'Transplanted';
+      seed.logs = seed.logs || [];
+      seed.logs.unshift({ id: uid('slog'), date: todayISO(), text: 'Graduated to My Plants collection!' });
+      saveState();
+      showToast(`${newPlant.name} moved to My Plants!`, 'info');
+      render();
+    }
+
+    function deleteSeed(seedId) {
+      state.seeds = (state.seeds || []).filter(s => s.id !== seedId);
+      saveState();
+      showToast('Seed batch removed.');
+      render();
+    }
+
+    // =========================================================
+    // 8c. VIEW: CARE GUIDE (TASKS, FERTILIZERS, TIPS)
+    // =========================================================
+    function renderGuideView() {
+      const tasks = [
+        { icon: '🌿', name: 'Fertilizing (Vermicompost)', desc: 'Spread a generous handful dry as a thin top-dress. Keep 1 inch clear of stems and well clear of the adenium caudex. Water in thoroughly. Skip once buds appear on flowering plants (except citrus).' },
+        { icon: '🚿', name: 'Soil Flush', desc: 'Water until it runs freely from the drainage holes, 2–3 times over. Sea spray deposits salt on coastal balconies even when you are not feeding. Citrus need this twice a month.' },
+        { icon: '🧂', name: 'Epsom Salt (Magnesium)', desc: 'Dissolve 1 tsp per litre of water and pour at the pot edge (always water plain first). Default every 2 months for citrus; switch to monthly only if older/lower leaves yellow between green veins.' },
+        { icon: '💧', name: 'Chelated Micronutrients', desc: 'Follow pack dose in Oct & Mar for citrus. In alkaline coastal soil/water, use Iron-DTPA or EDDHA as a soil drench—or apply EDTA as an early-morning foliar spray.' },
+        { icon: '🍌', name: 'Banana Extract (Liquid)', desc: 'Reserved for actively fruiting plants (like Sweet Lime). Simmer 1 tbsp banana peel powder in 1 cup water for 10 min, cool, strain, and dilute 1:3 with water (or dissolve 2 frozen cubes in 1L).' },
+        { icon: '🥚', name: 'Eggshell Extract (Calcium)', desc: 'Flour-fine dry eggshell powder reacted overnight with 1–2 tbsp citric acid (tatri) in warm water until fizzing stops. Strain and dilute 1 tbsp/L at the pot edge. Freeze extras in an ice tray.' },
+        { icon: '🛡️', name: 'Pest / Leaf Miner Treatment', desc: 'Mild soap spray (1 tsp/L) on leaf undersides in the evening; rinse next morning. For citrus leaf miner on soft new flush, add 5 ml cold-pressed neem oil + 1 tsp mild soap per litre.' },
+        { icon: '✂️', name: 'Pruning / Deadheading', desc: 'Remove spent flowers before they set seed to trigger more buds. Prune bougainvillea hard by about 1/3 after each bloom flush since it flowers on new growth.' },
+        { icon: '☀️', name: 'Drought Cycle Check', desc: 'For bougainvillea in late Jan & Sep: let the soil dry until leaves just begin to droop, then water deeply. This mild stress triggers bract formation better than any fertiliser.' },
+        { icon: '🔄', name: 'Rotating Pot', desc: 'Turn pots 90° every 1–2 weeks so all sides receive even light and stems stay upright instead of leaning.' },
+        { icon: '🧽', name: 'Leaf Cleaning / Dusting', desc: 'Wipe broad foliage leaves gently with a damp cloth in the morning to clear dust and sea-spray salt.' },
+        { icon: '🪴', name: 'Repotting Check', desc: 'Check drainage holes for circling roots. Do NOT up-pot bougainvillea in October—it blooms better slightly root-bound; just refresh the topsoil.' }
+      ];
+
+      const fertilizers = [
+        { name: 'Vermicompost', role: 'Nitrogen & general feed', form: 'Dry top-dress', note: 'Slow release and rebuilds potting mix. Every 4 wks for citrus; 6–8 wks for foliage/flowering; once/yr (Sep) for succulents & adenium.' },
+        { name: 'Banana Peel Powder / Liquid', role: 'Potassium (flowers & fruit)', form: 'Dry powder or liquid extract', note: 'Dry powder scratched 1" into soil (so humidity doesn\'t draw ants). Liquid extract is faster-acting for fruit sizing. Do not overdo—competes with Mg & Ca.' },
+        { name: 'Rock Phosphate', role: 'Phosphorus (flower initiation)', form: 'Dry (Oct & Jan)', note: '1 tbsp per 8–10" pot, mixed into vermicompost to help unlock phosphorus in alkaline soil. Slow release—needs months of lead time.' },
+        { name: 'Eggshell Extract (Calcium Citrate)', role: 'Calcium (fruiting plants only)', form: 'Liquid (1 tbsp/L)', note: 'Plain crushed shells do NOT dissolve in alkaline coastal soil. Use citric acid reaction instead, or gypsum as a shop-bought shortcut.' },
+        { name: 'Epsom Salt (MgSO₄·7H₂O)', role: 'Magnesium', form: 'Liquid (1 tsp/L)', note: 'Buy pharmacy heptahydrate crystals—avoid scented bath salts. Halve the dose if using anhydrous magnesium sulphate.' },
+        { name: 'Chelated Micronutrient Mix', role: 'Iron, zinc, manganese, boron', form: 'Soil drench or foliar', note: 'The one store-bought essential for container citrus in alkaline coastal soil. Prevents pale yellow upper leaves with green veins.' }
+      ];
+
+      const diagnostics = [
+        { sign: 'White or grey crust on topsoil + brown crispy leaf edges', meaning: 'Salt buildup (sea spray / overfeeding). Flush harder, delay feed.' },
+        { sign: 'Uniformly pale yellow-green leaves, slow growth', meaning: 'Nitrogen shortage. Vermicompost top-dress.' },
+        { sign: 'Yellow between green veins, older/lower leaves first', meaning: 'Magnesium shortage. Epsom salt (1 tsp/L).' },
+        { sign: 'Yellow between green veins, new/upper leaves first', meaning: 'Iron or manganese lockout. Chelated micronutrients—Epsom won\'t fix this.' }
+      ];
+
+      return `
+        <div class="mb-6">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Care Guide & Fertilizers</h2>
+          <p class="text-xs text-sage-muted mt-0.5">Quick reference tailored to a west-facing seaside balcony in Mumbai</p>
+        </div>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">1. How to Do Each Plant Care Task</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${tasks.map(t => `
+              <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center gap-2 font-semibold text-sm text-gray-900">
+                  <span>${t.icon}</span>
+                  <span>${escapeHtml(t.name)}</span>
+                </div>
+                <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${escapeHtml(t.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">2. Fertilizers & Soil Inputs</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${fertilizers.map(f => `
+              <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-semibold text-sm text-forest">${escapeHtml(f.name)}</div>
+                  <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-soft text-forest">${escapeHtml(f.form)}</span>
+                </div>
+                <div class="text-[11px] font-medium text-terra mt-0.5">${escapeHtml(f.role)}</div>
+                <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${escapeHtml(f.note)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-3 bg-terra-tint border border-terra/30 rounded-2xl p-3.5 text-xs text-gray-800">
+            <span class="font-bold text-terra">Avoid:</span> Muriate of potash (MOP / potassium chloride—adds salt stress to citrus), scented bath salts, wet banana peels sitting on damp topsoil, and feeding stressed/newly repotted plants (wait 3–4 weeks).
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">3. Telling the Four Yellowing/Burn Problems Apart</h3>
+          <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm divide-y divide-sage-border">
+            ${diagnostics.map(d => `
+              <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-4 text-xs">
+                <div class="font-semibold text-gray-900">${escapeHtml(d.sign)}</div>
+                <div class="text-forest font-medium">${escapeHtml(d.meaning)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">4. Balcony Tips & Tricks</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-700">
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Water first, pour at the edge</div>
+              Always give plain water before any liquid feed to prevent root burn, and pour at the pot edge in the early morning so sun doesn't scorch wet leaves.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Mulch every pot</div>
+              A 2-inch layer of coco husk chips or dry leaves keeps the root zone ~5°C cooler in west sun and stops sea wind from crusting the topsoil.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">50% shade net (April–May)</div>
+              Protects sun-lovers and thin-canopy citrus during peak heat. Adenium and succulents can stay in full sun; Moon cactus always needs indirect/morning light only.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Monsoon survival for succulents</div>
+              Humidity and standing wet kill succulents faster than summer heat. Never feed them during monsoon, and shelter adenium/succulents from direct rain.
+            </div>
+          </div>
+        </section>
       `;
     }
 
