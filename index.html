@@ -1207,17 +1207,20 @@
         const encodedIds = encodeURIComponent(JSON.stringify(list.map(i => i.task.id)));
         const safeType = escapeHtml(type).replace(/'/g, "\\'");
         return `
-          <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm">
-            <div class="px-4 py-2.5 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between gap-2">
+          <details class="group bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm">
+            <summary class="px-4 py-2.5 bg-sage-soft/70 flex items-center justify-between gap-2 cursor-pointer list-none select-none group-open:border-b group-open:border-sage-border">
               <div class="flex items-center gap-2 text-xs font-bold text-forest uppercase tracking-wider min-w-0">
+                <svg class="w-4 h-4 shrink-0 text-forest transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
                 <span>${icon}</span>
                 <span class="truncate">${escapeHtml(type)}</span>
                 <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-forest border border-sage-border">${list.length}</span>
               </div>
-              <button onclick="markCategoryDone('${safeType}', '${encodedIds}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-forest text-white text-[11px] font-semibold hover:bg-forest-dark transition">
+              <button type="button" onclick="event.preventDefault(); event.stopPropagation(); markCategoryDone('${safeType}', '${encodedIds}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-forest text-white text-[11px] font-semibold hover:bg-forest-dark transition">
                 Done All
               </button>
-            </div>
+            </summary>
             <div class="divide-y divide-sage-border">
               ${list.map(({ plant, task, daysAway }) => {
                 const dueLabel = daysAway < 0
@@ -1241,7 +1244,7 @@
                 `;
               }).join('')}
             </div>
-          </div>
+          </details>
         `;
       }).join('');
     }
@@ -2128,30 +2131,28 @@
       }
 
       const plantRows = state.plants.map(p => ({
+        'Plant ID': p.id,
         'Plant Name': p.name,
         'Species': p.species || '',
         'Category': p.category,
         'Size': p.size,
         'Location': p.location || '',
         'Status': p.archived ? 'Archived' : 'Active',
-        'Date Added': p.dateAdded || '',
-        'Active Tasks': (p.tasks || []).filter(t => !t.paused).length,
-        'Log Count': (p.logs || []).length
+        'Photo': '',
+        'Date Added': p.dateAdded || ''
       }));
 
       const taskRows = [];
       state.plants.forEach(p => {
         (p.tasks || []).forEach(t => {
           taskRows.push({
-            'Plant Name': p.name,
-            'Species': p.species || '',
-            'Location': p.location || '',
-            'Status': p.archived ? 'Archived' : 'Active',
+            'Task ID': t.id,
+            'Plant ID': p.id,
             'Task Type': t.type,
             'Interval (Days)': t.base_interval_days,
             'Last Completed': t.last_completed_date || '',
             'Next Due Date': t.next_due_date || '',
-            'Paused': t.paused ? 'Yes' : 'No',
+            'Paused': t.paused ? 'TRUE' : 'FALSE',
             'Notes': t.note || ''
           });
         });
@@ -2161,23 +2162,71 @@
       state.plants.forEach(p => {
         (p.logs || []).forEach(l => {
           logRows.push({
-            'Plant Name': p.name,
-            'Species': p.species || '',
-            'Location': p.location || '',
+            'Log ID': l.id,
+            'Plant ID': p.id,
             'Date': l.date || '',
-            'Type': l.taskType || l.kind || 'log',
-            'Tags': (l.tags || []).join('; '),
-            'Remarks': l.text || ''
+            'Type': l.taskType || l.kind || 'observation',
+            'Tags': (l.tags || []).join(', '),
+            'Remarks': l.text || '',
+            'Photo': ''
           });
         });
       });
 
+      const seedRows = (state.seeds || []).map(s => ({
+        'Seed ID': s.id,
+        'Seed Name': s.name,
+        'Species': s.species || '',
+        'Category': s.category,
+        'Sown Date': s.sownDate || '',
+        'Expected Germ Days': s.expectedGermDays || 10,
+        'Stage': s.stage || 'Sown',
+        'Location': s.location || '',
+        'Notes': s.notes || ''
+      }));
+
+      const vacationRows = (state.vacations || []).map(v => ({
+        'Vacation ID': v.id,
+        'Label': v.label || 'Vacation',
+        'Start Date': v.start || '',
+        'End Date': v.end || ''
+      }));
+
+      // Ensure empty tabs still export with the exact required headers for AppSheet
+      const makeSheet = (rows, headers) =>
+        rows.length > 0
+          ? XLSX.utils.json_to_sheet(rows, { header: headers })
+          : XLSX.utils.aoa_to_sheet([headers]);
+
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(plantRows), 'Plants');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(taskRows), 'Care Tasks');
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(logRows), 'Logs');
-      XLSX.writeFile(wb, `plantcare-workbook-${todayISO()}.xlsx`);
-      showToast('Microsoft Excel (.xlsx) exported!');
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(plantRows, ['Plant ID', 'Plant Name', 'Species', 'Category', 'Size', 'Location', 'Status', 'Photo', 'Date Added']),
+        'Plants'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(taskRows, ['Task ID', 'Plant ID', 'Task Type', 'Interval (Days)', 'Last Completed', 'Next Due Date', 'Paused', 'Notes']),
+        'Care Tasks'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(logRows, ['Log ID', 'Plant ID', 'Date', 'Type', 'Tags', 'Remarks', 'Photo']),
+        'Logs'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(seedRows, ['Seed ID', 'Seed Name', 'Species', 'Category', 'Sown Date', 'Expected Germ Days', 'Stage', 'Location', 'Notes']),
+        'Seeds'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(vacationRows, ['Vacation ID', 'Label', 'Start Date', 'End Date']),
+        'Vacations'
+      );
+
+      XLSX.writeFile(wb, `plantcare-appsheet-${todayISO()}.xlsx`);
+      showToast('AppSheet-ready Excel (.xlsx) exported!');
     }
 
     function importJSON(event) {
