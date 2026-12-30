@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="PlantCare" />
   <meta name="theme-color" content="#f6f8f5" />
   <title>PlantCare Studio</title>
+  <!-- Inline SVG Logo for Browser Tab & iPhone Home Screen -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d5a43'/%3E%3Cpath d='M32 50V30m0 0c0-10 8-16 18-16 0 10-8 16-18 16zm0 0c0-10-8-16-18-16 0 10 8 16 18 16z' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232d5a43'/%3E%3Cpath d='M32 50V30m0 0c0-10 8-16 18-16 0 10-8 16-18 16zm0 0c0-10-8-16-18-16 0 10 8 16 18 16z' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -20,10 +21,27 @@
       theme: {
         extend: {
           colors: {
-            sage: { bg: '#f6f8f5', soft: '#edf2eb', border: '#dce4d8', muted: '#6b7c6e' },
-            forest: { DEFAULT: '#2d5a43', dark: '#214231', light: '#3e7a5b', tint: '#e7f0eb' },
-            terra: { DEFAULT: '#c86d3b', tint: '#fbf0ea' },
-            batch: { DEFAULT: '#1d6f8a', tint: '#e6f3f7', border: '#b8dce8' }
+            sage: {
+              bg: '#f6f8f5',
+              soft: '#edf2eb',
+              border: '#dce4d8',
+              muted: '#6b7c6e',
+            },
+            forest: {
+              DEFAULT: '#2d5a43',
+              dark: '#214231',
+              light: '#3e7a5b',
+              tint: '#e7f0eb',
+            },
+            terra: {
+              DEFAULT: '#c86d3b',
+              tint: '#fbf0ea',
+            },
+            batch: {
+              DEFAULT: '#1d6f8a',
+              tint: '#e6f3f7',
+              border: '#b8dce8',
+            }
           },
           fontFamily: {
             sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -34,69 +52,169 @@
     }
   </script>
   <style>
-    body { background-color: #f6f8f5; color: #1f2a22; -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
-    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-    .safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5c8; border-radius: 9999px; }
-    @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .animate-slide-up { animation: slideUp 0.2s ease-out forwards; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    body {
+      background-color: #f6f8f5;
+      color: #1f2a22;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5c8;
+      border-radius: 9999px;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner -->
   <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- App Shell -->
   <div class="flex flex-1 min-h-screen">
+
+    <!-- Desktop Sidebar Navigation -->
     <aside class="hidden md:flex flex-col w-64 bg-white border-r border-sage-border fixed inset-y-0 left-0 z-20">
       <div class="p-6 border-b border-sage-border flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 9 15 6 19 6c0 4-3 7-7 7zm0 0C12 9 9 6 5 6c0 4 3 7 7 7z" /></svg>
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 9 15 6 19 6c0 4-3 7-7 7zm0 0C12 9 9 6 5 6c0 4 3 7 7 7z" />
+          </svg>
         </div>
         <div>
           <h1 class="font-display font-bold text-lg text-forest leading-tight">PlantCare Studio</h1>
           <p class="text-xs text-sage-muted">Non-watering care tracker</p>
         </div>
       </div>
+
       <nav class="flex-1 p-4 space-y-1.5" id="desktop-nav">
-        <button data-tab="queue" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">Today / Queue</button>
-        <button data-tab="calendar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">Calendar</button>
-        <button data-tab="plants" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">My Plants</button>
-        <button data-tab="seeds" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">Seeds</button>
-        <button data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">Care Guide</button>
-        <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">Settings / Data</button>
+        <button data-tab="queue" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          Today / Queue
+        </button>
+        <button data-tab="calendar" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Calendar
+        </button>
+        <button data-tab="plants" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          My Plants
+        </button>
+        <button data-tab="seeds" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-6m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6zm0-10V6m0 0c0-2 1.5-3.5 3.5-3.5C15.5 4.5 14 6 12 6z"/></svg>
+          Seeds
+        </button>
+        <button data-tab="guide" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          Care Guide
+        </button>
+        <button data-tab="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Settings / Data
+        </button>
       </nav>
+
       <div class="p-4 border-t border-sage-border">
-        <button onclick="openAddPlantModal()" class="w-full py-3 px-4 rounded-xl bg-forest hover:bg-forest-dark text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">+ Add New Plant</button>
+        <button onclick="openAddPlantModal()" class="w-full py-3 px-4 rounded-xl bg-forest hover:bg-forest-dark text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Add New Plant
+        </button>
       </div>
     </aside>
+
+    <!-- Main Content Area -->
     <div class="flex-1 md:ml-64 flex flex-col min-w-0">
+
+      <!-- Mobile Top Header -->
       <header class="md:hidden sticky top-0 z-20 bg-sage-bg/90 backdrop-blur-md border-b border-sage-border px-4 py-3 safe-top flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-forest text-white flex items-center justify-center">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 9 15 6 19 6c0 4-3 7-7 7zm0 0C12 9 9 6 5 6c0 4 3 7 7 7z" /></svg>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8m0 0C12 9 15 6 19 6c0 4-3 7-7 7zm0 0C12 9 9 6 5 6c0 4 3 7 7 7z" />
+            </svg>
           </div>
           <span class="font-display font-bold text-lg text-forest">PlantCare Studio</span>
         </div>
-        <button onclick="openAddPlantModal()" class="px-3 py-2 rounded-lg bg-forest text-white text-xs font-semibold flex items-center gap-1 shadow-sm">+ Add Plant</button>
+        <button onclick="openAddPlantModal()" class="px-3 py-2 rounded-lg bg-forest text-white text-xs font-semibold flex items-center gap-1 shadow-sm active:scale-95 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          Add Plant
+        </button>
       </header>
-      <main id="main-content" class="flex-1 p-4 md:p-8 pb-24 md:pb-10 max-w-5xl w-full mx-auto"></main>
+
+      <!-- Active View Container -->
+      <main id="main-content" class="flex-1 p-4 md:p-8 pb-24 md:pb-10 max-w-5xl w-full mx-auto">
+        <!-- Rendered dynamically by JS -->
+      </main>
     </div>
+
+    <!-- Mobile Bottom Tab Navigation -->
     <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-20 bg-white/95 backdrop-blur-md border-t border-sage-border grid grid-cols-6 safe-bottom">
-      <button data-tab="queue" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Today</span></button>
-      <button data-tab="calendar" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Calendar</span></button>
-      <button data-tab="plants" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Plants</span></button>
-      <button data-tab="seeds" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Seeds</span></button>
-      <button data-tab="guide" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Guide</span></button>
-      <button data-tab="settings" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium"><span>Settings</span></button>
+      <button data-tab="queue" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        <span>Today</span>
+      </button>
+      <button data-tab="calendar" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span>Calendar</span>
+      </button>
+      <button data-tab="plants" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Plants</span>
+      </button>
+      <button data-tab="seeds" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22v-6m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6zm0-10V6m0 0c0-2 1.5-3.5 3.5-3.5C15.5 4.5 14 6 12 6z"/></svg>
+        <span>Seeds</span>
+      </button>
+      <button data-tab="guide" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>Guide</span>
+      </button>
+      <button data-tab="settings" class="nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span>Settings</span>
+      </button>
     </nav>
   </div>
+
+  <!-- Modal Backdrop -->
   <div id="modal-root" class="hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] flex items-end md:items-center justify-center p-0 md:p-4 animate-fade-in">
-    <div id="modal-content" class="bg-white w-full md:max-w-lg md:rounded-2xl rounded-t-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up"></div>
+    <div id="modal-content" class="bg-white w-full md:max-w-lg md:rounded-2xl rounded-t-3xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden animate-slide-up">
+      <!-- Dynamic Modal Body -->
+    </div>
   </div>
+
   <script>
+    // =========================================================
+    // 1. CONSTANTS, TEMPLATES & DATE HELPERS
+    // =========================================================
     const STORAGE_KEY = 'plantcare_studio_data_v1';
+
     const CATEGORIES = ['Leafy', 'Succulent', 'Flowering', 'Fruiting', 'Herb'];
     const SIZES = ['Small', 'Medium', 'Large'];
     const LOCATIONS = [
@@ -105,6 +223,7 @@
       'Study windowsill (West-facing)',
       'Living room (Indoors, large window)'
     ];
+
     const SEED_STAGES = [
       { id: 'Sown', label: 'Sown', icon: '🫘', color: 'bg-stone-100 text-stone-700 border-stone-200' },
       { id: 'Sprouted', label: 'Sprouted', icon: '🌱', color: 'bg-lime-50 text-lime-800 border-lime-200' },
@@ -112,66 +231,540 @@
       { id: 'Ready to Transplant', label: 'Ready to Transplant', icon: '🪴', color: 'bg-forest-tint text-forest border-forest/30' },
       { id: 'Transplanted', label: 'Transplanted', icon: '✅', color: 'bg-batch-tint text-batch border-batch-border' }
     ];
+
     const OBSERVATION_TAGS = [
-      'New leaves sprouting','Blooming / fruiting','White/grey salt crust or crispy edges',
-      'Uniformly pale yellow-green leaves','Yellow between veins (lower/older leaves)',
-      'Yellow between veins (upper/new leaves)','Citrus leaf miner tunnels',
-      'Mealybugs / white cottony spots','Spider mites / fine webbing',
-      'Fruit splitting / drop','Soft caudex / base rot','Leaves falling / defoliation',
-      'Leggy / leaning','Dormant / no growth','Roots out of pot'
+      'New leaves sprouting',
+      'Blooming / fruiting',
+      'White/grey salt crust or crispy edges',
+      'Uniformly pale yellow-green leaves',
+      'Yellow between veins (lower/older leaves)',
+      'Yellow between veins (upper/new leaves)',
+      'Citrus leaf miner tunnels',
+      'Mealybugs / white cottony spots',
+      'Spider mites / fine webbing',
+      'Fruit splitting / drop',
+      'Soft caudex / base rot',
+      'Leaves falling / defoliation',
+      'Leggy / leaning',
+      'Dormant / no growth',
+      'Roots out of pot'
     ];
+
     const TASK_ICONS = {
-      'Fertilizing': '🌿','Banana Extract (Liquid)': '🍌','Eggshell Extract (Calcium)': '🥚',
-      'Epsom Salt (Magnesium)': '🧂','Chelated Micronutrients': '💧','Soil Flush': '🚿',
-      'Pest/Scale Inspection': '🔍','Pest Treatment': '🛡️','Pruning/Deadheading': '✂️',
-      'Leaf Cleaning/Dusting': '🧽','Rotating Pot': '🔄','Repotting Check': '🪴',
-      'Repot': '🪴','Drought Cycle Check': '☀️'
+      'Fertilizing': '🌿',
+      'Banana Extract (Liquid)': '🍌',
+      'Eggshell Extract (Calcium)': '🥚',
+      'Epsom Salt (Magnesium)': '🧂',
+      'Chelated Micronutrients': '💧',
+      'Soil Flush': '🚿',
+      'Pest/Scale Inspection': '🔍',
+      'Pest Treatment': '🛡️',
+      'Pruning/Deadheading': '✂️',
+      'Leaf Cleaning/Dusting': '🧽',
+      'Rotating Pot': '🔄',
+      'Repotting Check': '🪴',
+      'Repot': '🪴',
+      'Drought Cycle Check': '☀️'
     };
 
-    // FIX 1: Local calendar date instead of UTC to prevent IST midnight drift
+    // FIX: Use local calendar date instead of UTC to prevent IST midnight drift
     function todayISO() {
       const d = new Date();
       const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
       return local.toISOString().split('T')[0];
     }
+
     function addDaysISO(dateStr, days) {
       const d = dateStr ? new Date(dateStr + 'T12:00:00') : new Date();
       d.setDate(d.getDate() + days);
       const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
       return local.toISOString().split('T')[0];
     }
+
     function diffDays(dateStrA, dateStrB) {
       const a = new Date(dateStrA + 'T12:00:00');
       const b = new Date(dateStrB + 'T12:00:00');
       return Math.round((a - b) / (1000 * 60 * 60 * 24));
     }
+
     function formatDateShort(dateStr) {
       if (!dateStr) return '—';
       const d = new Date(dateStr + 'T12:00:00');
       return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
     }
+
     function uid(prefix = 'id') {
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
-    function escapeHtml(str) {
-      return String(str == null ? '' : str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+    function getUniqueSpecies() {
+      const set = new Set();
+      (state.plants || []).forEach(p => {
+        if (p.species && p.species.trim()) set.add(p.species.trim());
+      });
+      (state.seeds || []).forEach(s => {
+        if (s.species && s.species.trim()) set.add(s.species.trim());
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
     }
+
+    function renderSpeciesDatalist(id = 'species-options') {
+      const options = getUniqueSpecies();
+      return `<datalist id="${id}">${options.map(sp => `<option value="${escapeHtml(sp)}"></option>`).join('')}</datalist>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       if (!container) return;
       const el = document.createElement('div');
-      const colorClass = type === 'error' ? 'bg-red-600 text-white' : type === 'info' ? 'bg-batch text-white' : 'bg-forest text-white';
+      const colorClass = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'info'
+          ? 'bg-batch text-white'
+          : 'bg-forest text-white';
       el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center justify-between gap-2 animate-slide-up ${colorClass}`;
       el.textContent = message;
       container.appendChild(el);
-      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 250); }, 3000);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function getSizeNotes(size) {
+      if (size === 'Small') return { repotMonths: 9, fertNote: 'Quarter to half-strength dilute feed (small root zone).' };
+      if (size === 'Large') return { repotMonths: 24, fertNote: 'Standard volume dilute feed applied evenly.' };
+      return { repotMonths: 14, fertNote: 'Half-strength balanced feed.' };
+    }
+
+    function snapToNearestFertDate(defaultDateStr) {
+      if (typeof state === 'undefined' || !state) return defaultDateStr;
+      const windowDays = Number(state?.settings?.clubWindowDays) || 7;
+      const existing = [];
+      (state?.plants || []).filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (t.type === 'Fertilizing' && !t.paused && t.next_due_date) {
+            existing.push(t.next_due_date);
+          }
+        });
+      });
+      if (!existing.length) return defaultDateStr;
+      let bestDate = defaultDateStr;
+      let bestDiff = windowDays + 1;
+      existing.forEach(d => {
+        const diff = Math.abs(diffDays(d, defaultDateStr));
+        if (diff <= windowDays && diff < bestDiff) {
+          bestDiff = diff;
+          bestDate = d;
+        }
+      });
+      return bestDate;
+    }
+
+    function createDefaultTasks(category, size, offsetDays = 0) {
+      const today = todayISO();
+      const sizeInfo = getSizeNotes(size);
+      const repotDays = sizeInfo.repotMonths * 30;
+      const fertDate = (defaultDays) => snapToNearestFertDate(addDaysISO(today, defaultDays + offsetDays));
+      if (category === 'Succulent') {
+        return [
+          { id: uid('task'), type: 'Fertilizing', base_interval_days: 365, last_completed_date: null, next_due_date: addDaysISO(today, 240 + offsetDays), paused: false, note: 'Vermicompost once/year in September refresh ONLY.' },
+          { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 10 + offsetDays), paused: false, note: 'Monthly flush doubles as watering. Let dry completely.' },
+          { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 15 + offsetDays), paused: false, note: 'Check for mealybugs.' }
+        ];
+      }
+      if (category === 'Fruiting') {
+        return [
+          { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: fertDate(2), paused: false, note: sizeInfo.fertNote + ' Vermicompost top-dress.' },
+          { id: uid('task'), type: 'Epsom Salt (Magnesium)', base_interval_days: 60, last_completed_date: null, next_due_date: addDaysISO(today, 10 + offsetDays), paused: false, note: '1 tsp/L poured at pot edge.' },
+          { id: uid('task'), type: 'Soil Flush', base_interval_days: 15, last_completed_date: null, next_due_date: addDaysISO(today, 3 + offsetDays), paused: false, note: 'Flush ×2/month to clear sea-spray salt.' },
+          { id: uid('task'), type: 'Chelated Micronutrients', base_interval_days: 180, last_completed_date: null, next_due_date: addDaysISO(today, 60 + offsetDays), paused: false, note: 'Oct & Mar: DTPA/EDDHA iron drench.' }
+        ];
+      }
+      if (category === 'Flowering') {
+        return [
+          { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: fertDate(7), paused: false, note: 'Vermicompost; pause once buds appear.' },
+          { id: uid('task'), type: 'Pruning/Deadheading', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 14 + offsetDays), paused: false, note: 'Deadhead spent blooms to encourage buds.' },
+          { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 12 + offsetDays), paused: false, note: 'Monthly flush.' }
+        ];
+      }
+      return [
+        { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: fertDate(5), paused: false, note: 'Vermicompost every 6–8 weeks.' },
+        { id: uid('task'), type: 'Leaf Cleaning/Dusting', base_interval_days: 21, last_completed_date: null, next_due_date: addDaysISO(today, 8 + offsetDays), paused: false, note: 'Wipe leaves with damp cloth.' },
+        { id: uid('task'), type: 'Rotating Pot', base_interval_days: 14, last_completed_date: null, next_due_date: addDaysISO(today, 6 + offsetDays), paused: false, note: 'Turn 90° for even growth.' },
+        { id: uid('task'), type: 'Repotting Check', base_interval_days: repotDays, last_completed_date: null, next_due_date: addDaysISO(today, repotDays), paused: false, note: 'Check drainage hole for circling roots.' }
+      ];
+    }
+
+    function getSeedData() {
+      const today = todayISO();
+      return {
+        settings: {
+          clubWindowDays: 7,
+          showArchived: false
+        },
+        plants: [
+          {
+            id: 'p_sweet_lime',
+            name: 'Sweet Lime (Mosambi)',
+            species: 'Citrus × limetta • Carrying Fruit',
+            category: 'Fruiting',
+            size: 'Large',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -180),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: addDaysISO(today, 1), paused: false, note: 'Vermicompost top-dress year-round (even in monsoon).' },
+              { id: uid('task'), type: 'Banana Extract (Liquid)', base_interval_days: 21, last_completed_date: null, next_due_date: addDaysISO(today, 3), paused: false, note: '1:3 dilution while fruit is sizing (or 2 frozen cubes/L).' },
+              { id: uid('task'), type: 'Eggshell Extract (Calcium)', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 5), paused: false, note: '1 tbsp/L at pot edge monthly while fruiting.' },
+              { id: uid('task'), type: 'Epsom Salt (Magnesium)', base_interval_days: 60, last_completed_date: null, next_due_date: addDaysISO(today, 10), paused: false, note: '1 tsp/L poured at pot edge.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 15, last_completed_date: null, next_due_date: addDaysISO(today, 2), paused: false, note: 'Flush ×2/month to clear sea-spray salt buildup.' },
+              { id: uid('task'), type: 'Chelated Micronutrients', base_interval_days: 180, last_completed_date: null, next_due_date: addDaysISO(today, 60), paused: false, note: 'Oct & Mar: DTPA/EDDHA iron drench or EDTA foliar spray.' },
+              { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 14, last_completed_date: null, next_due_date: addDaysISO(today, 4), paused: false, note: 'Watch soft new flush for citrus leaf miner.' }
+            ],
+            logs: [
+              { id: 'l_sl1', date: addDaysISO(today, -12), kind: 'observation', text: 'Fruit sizing steadily. Keep watering even to prevent splitting.', tags: ['Blooming / fruiting'] }
+            ]
+          },
+          {
+            id: 'p_kagazi_lemon',
+            name: 'Kagazi Lemon',
+            species: 'Citrus × aurantiifolia • Rebuilding Canopy',
+            category: 'Fruiting',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -90),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: addDaysISO(today, 2), paused: false, note: 'Full vermicompost top-dress. No banana until canopy is full.' },
+              { id: uid('task'), type: 'Epsom Salt (Magnesium)', base_interval_days: 60, last_completed_date: null, next_due_date: addDaysISO(today, 10), paused: false, note: '1 tsp/L to support strong new leaf flush.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 15, last_completed_date: null, next_due_date: addDaysISO(today, 2), paused: false, note: 'Flush ×2/month to clear sea-spray salt.' },
+              { id: uid('task'), type: 'Chelated Micronutrients', base_interval_days: 180, last_completed_date: null, next_due_date: addDaysISO(today, 60), paused: false, note: 'Oct & Mar: DTPA/EDDHA iron drench or EDTA foliar spray.' },
+              { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 10, last_completed_date: null, next_due_date: addDaysISO(today, 1), paused: false, note: 'Check new flush for leaf miner tunnels; pinch buds.' }
+            ],
+            logs: [
+              { id: 'l_kl1', date: addDaysISO(today, -7), kind: 'observation', text: 'Pushing strong new leaf flush after transport. First buds pinched off.', tags: ['New leaves sprouting'] }
+            ]
+          },
+          {
+            id: 'p_ornamental_orange',
+            name: 'Ornamental Orange',
+            species: 'Citrus × microcarpa • General Citrus',
+            category: 'Fruiting',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -200),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: addDaysISO(today, 0), paused: false, note: 'Vermicompost top-dress every 4 weeks.' },
+              { id: uid('task'), type: 'Epsom Salt (Magnesium)', base_interval_days: 60, last_completed_date: null, next_due_date: addDaysISO(today, 10), paused: false, note: '1 tsp/L every 2 months.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 15, last_completed_date: null, next_due_date: addDaysISO(today, 2), paused: false, note: 'Flush ×2/month for sea-spray salt.' },
+              { id: uid('task'), type: 'Chelated Micronutrients', base_interval_days: 180, last_completed_date: null, next_due_date: addDaysISO(today, 60), paused: false, note: 'Oct & Mar: DTPA/EDDHA iron drench or EDTA foliar spray.' }
+            ],
+            logs: []
+          },
+          {
+            id: 'p_adenium',
+            name: 'Adenium #1 (Desert Rose)',
+            species: 'Adenium obesum • Summer Grower',
+            category: 'Succulent',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -240),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 365, last_completed_date: null, next_due_date: addDaysISO(today, 240), paused: false, note: 'Vermicompost once/year in September refresh ONLY. Clear of caudex.' },
+              { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 21, last_completed_date: null, next_due_date: addDaysISO(today, 6), paused: false, note: 'Gently press caudex base for softness; check for mealybugs.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 12), paused: false, note: 'Monthly flush; shelter from direct monsoon rain.' }
+            ],
+            logs: []
+          },
+          ...[2, 3, 4, 5].map(n => ({
+            id: `p_adenium_${n}`,
+            name: `Adenium #${n} (Desert Rose)`,
+            species: 'Adenium obesum • Summer Grower',
+            category: 'Succulent',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -240),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 365, last_completed_date: null, next_due_date: addDaysISO(today, 240), paused: false, note: 'Vermicompost once/year in September refresh ONLY. Clear of caudex.' },
+              { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 21, last_completed_date: null, next_due_date: addDaysISO(today, 6), paused: false, note: 'Gently press caudex base for softness; check for mealybugs.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 12), paused: false, note: 'Monthly flush; shelter from direct monsoon rain.' }
+            ],
+            logs: []
+          })),
+          {
+            id: 'p_snake_1',
+            name: 'Snake Plant #1 (Large)',
+            species: 'Dracaena trifasciata',
+            category: 'Succulent',
+            size: 'Large',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Succulent', 'Large', 0),
+            logs: []
+          },
+          {
+            id: 'p_snake_2',
+            name: 'Snake Plant #2 (Medium)',
+            species: 'Dracaena trifasciata',
+            category: 'Succulent',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Succulent', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_plumeria_1',
+            name: 'Grafted Plumeria #1',
+            species: 'Plumeria rubra (Grafted)',
+            category: 'Flowering',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Flowering', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_plumeria_2',
+            name: 'Grafted Plumeria #2',
+            species: 'Plumeria rubra (Grafted)',
+            category: 'Flowering',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Flowering', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_green_lily',
+            name: 'Green Lily',
+            species: 'Chlorophytum / Lily',
+            category: 'Leafy',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_ficus_bonsai',
+            name: 'Ficus Bonsai',
+            species: 'Ficus retusa / microcarpa',
+            category: 'Leafy',
+            size: 'Small',
+            location: 'Living room (Indoors, large window)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Small', 0),
+            logs: []
+          },
+          {
+            id: 'p_calathea',
+            name: 'Calathea',
+            species: 'Calathea spp.',
+            category: 'Leafy',
+            size: 'Medium',
+            location: 'Living room (Indoors, large window)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_spinach',
+            name: 'Spinach',
+            species: 'Spinacia oleracea',
+            category: 'Leafy',
+            size: 'Small',
+            location: 'East Terrace (Up to 2 hrs morning sun)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Small', 0),
+            logs: []
+          },
+          {
+            id: 'p_curry',
+            name: 'Curry Leaf',
+            species: 'Murraya koenigii',
+            category: 'Herb',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Herb', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_pothos',
+            name: 'Pothos',
+            species: 'Epipremnum aureum',
+            category: 'Leafy',
+            size: 'Medium',
+            location: 'Living room (Indoors, large window)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_bougainvillea',
+            name: 'Bougainvillea',
+            species: 'Bougainvillea spectabilis',
+            category: 'Flowering',
+            size: 'Large',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: addDaysISO(today, -300),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 120, last_completed_date: null, next_due_date: addDaysISO(today, 40), paused: false, note: 'Half nitrogen: vermicompost ONLY Oct & Feb. Skip Nov–Jan.' },
+              { id: uid('task'), type: 'Drought Cycle Check', base_interval_days: 90, last_completed_date: null, next_due_date: addDaysISO(today, 25), paused: false, note: 'Deliberate drought in late Jan & Sep until leaves just droop.' },
+              { id: uid('task'), type: 'Pruning/Deadheading', base_interval_days: 45, last_completed_date: null, next_due_date: addDaysISO(today, 14), paused: false, note: 'Prune hard by 1/3 after each bloom cycle.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 8), paused: false, note: 'Monthly flush.' }
+            ],
+            logs: []
+          },
+          {
+            id: 'p_moon_cactus',
+            name: 'Moon Cactus',
+            species: 'Gymnocalycium mihanovichii',
+            category: 'Succulent',
+            size: 'Small',
+            location: 'East Terrace (Up to 2 hrs morning sun)',
+            dateAdded: addDaysISO(today, -150),
+            archived: false,
+            tasks: [
+              { id: uid('task'), type: 'Fertilizing', base_interval_days: 365, last_completed_date: null, next_due_date: addDaysISO(today, 240), paused: false, note: 'Vermicompost once/year in September refresh ONLY.' },
+              { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 9), paused: false, note: 'Monthly flush doubles as watering. Let dry completely.' },
+              { id: uid('task'), type: 'Pest/Scale Inspection', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 15), paused: false, note: 'Check grafted junction for mealybugs.' }
+            ],
+            logs: []
+          }
+        ]
+      };
+    }
+
+    // =========================================================
+    // 2. STATE MANAGEMENT (localStorage)
+    // =========================================================
+    let state = null;
+    state = loadState();
+    let currentTab = 'queue';
+    let calendarMonthOffset = 0;
+    let selectedCalendarDate = todayISO();
+    let pendingSuggestions = [];
+    let plantsFilter = {
+      search: '',
+      category: 'All',
+      size: 'All',
+      location: 'All',
+      groupBySpecies: false
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = getSeedData();
+          seed.vacations = [];
+          seed.seeds = [];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.vacations)) parsed.vacations = [];
+        if (!Array.isArray(parsed.seeds)) parsed.seeds = [];
+        return parsed;
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        const seed = getSeedData();
+        seed.vacations = [];
+        seed.seeds = [];
+        return seed;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state:', e);
+        showToast('Could not save to browser storage.', 'error');
+      }
     }
 
     function getVacationForDate(dateStr) {
       return (state.vacations || []).find(v => dateStr >= v.start && dateStr <= v.end) || null;
     }
 
-    // FIX 2: Automatic fertilization alignment helper (clusters tasks within ±clubWindowDays onto the same date, skipping vacations)
+    function isVacationDate(dateStr) {
+      return Boolean(getVacationForDate(dateStr));
+    }
+
+    function addVacation(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const start = fd.get('start');
+      const end = fd.get('end');
+      const label = (fd.get('label') || '').trim() || 'Vacation';
+      if (!start || !end) {
+        showToast('Please select both start and end dates.', 'error');
+        return;
+      }
+      if (end < start) {
+        showToast('End date cannot be before start date.', 'error');
+        return;
+      }
+      if (!Array.isArray(state.vacations)) state.vacations = [];
+      state.vacations.push({ id: uid('vac'), start, end, label });
+
+      const resumeDate = addDaysISO(end, 1);
+      let shiftedCount = 0;
+      state.plants.filter(p => !p.archived).forEach(p => {
+        p.tasks.forEach(t => {
+          if (!t.paused && t.next_due_date >= start && t.next_due_date <= end) {
+            t.next_due_date = resumeDate;
+            shiftedCount++;
+          }
+        });
+      });
+
+      saveState();
+      showToast(
+        shiftedCount > 0
+          ? `Vacation added! Shifted ${shiftedCount} task(s) to ${formatDateShort(resumeDate)}.`
+          : `Vacation added (${formatDateShort(start)} – ${formatDateShort(end)}).`,
+        'info'
+      );
+      render();
+    }
+
+    function removeVacation(vacId) {
+      state.vacations = (state.vacations || []).filter(v => v.id !== vacId);
+      saveState();
+      showToast('Vacation period removed.');
+      render();
+    }
+
+    // FIX: Auto-align fertilizing tasks within ±clubWindowDays onto a shared anchor date
     function alignFertilizingSchedule(windowDays) {
       const w = Number(windowDays || state?.settings?.clubWindowDays) || 7;
       const activeTasks = [];
@@ -207,33 +800,2117 @@
 
     function runManualAlignFertilizing() {
       const shifted = alignFertilizingSchedule();
-      showToast(shifted > 0 ? `Aligned ${shifted} fertilizing task(s) to shared batch dates!` : 'All fertilizing tasks are already aligned.', 'info');
+      showToast(
+        shifted > 0
+          ? `Aligned ${shifted} fertilizing task(s) to shared batch dates!`
+          : 'All fertilizing tasks are already aligned.',
+        'info'
+      );
       render();
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const seed = { settings: { clubWindowDays: 7, showArchived: false }, plants: [], vacations: [], seeds: [] };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-          return seed;
+    function getFertilizationBatch() {
+      const today = todayISO();
+      const windowDays = Number(state.settings.clubWindowDays) || 7;
+      const allFert = [];
+
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (t.type === 'Fertilizing' && !t.paused && t.next_due_date) {
+            allFert.push({ plant: p, task: t, daysAway: diffDays(t.next_due_date, today) });
+          }
+        });
+      });
+
+      if (allFert.length < 2) return null;
+      allFert.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
+
+      const clusters = [];
+      let currentCluster = [allFert[0]];
+      for (let i = 1; i < allFert.length; i++) {
+        const prev = currentCluster[currentCluster.length - 1];
+        const curr = allFert[i];
+        const gap = Math.abs(diffDays(curr.task.next_due_date, prev.task.next_due_date));
+        if (gap <= windowDays) {
+          currentCluster.push(curr);
+        } else {
+          if (currentCluster.length >= 2) clusters.push(currentCluster);
+          currentCluster = [curr];
         }
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed.vacations)) parsed.vacations = [];
-        if (!Array.isArray(parsed.seeds)) parsed.seeds = [];
-        return parsed;
-      } catch (e) {
-        return { settings: { clubWindowDays: 7, showArchived: false }, plants: [], vacations: [], seeds: [] };
       }
-    }
-    function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { showToast('Could not save to browser storage.', 'error'); }
+      if (currentCluster.length >= 2) clusters.push(currentCluster);
+
+      if (!clusters.length) return null;
+
+      const fertTasks = clusters[0];
+      const uniqueDates = new Set(fertTasks.map(i => i.task.next_due_date));
+      const earliestDate = fertTasks[0].task.next_due_date;
+      const targetDate = earliestDate < today ? today : earliestDate;
+
+      return {
+        items: fertTasks,
+        targetDate,
+        allAligned: uniqueDates.size === 1
+      };
     }
 
-    let state = loadState();
-    // Run alignment automatically on boot so split dates like Jan 5 & Jan 6 merge cleanly
+    function clubFertilizingTasks() {
+      const shifted = alignFertilizingSchedule();
+      const batch = getFertilizationBatch();
+      if (batch) {
+        showToast(`Clubbed ${batch.items.length} fertilizing tasks to ${formatDateShort(batch.targetDate)}!`, 'info');
+      } else if (shifted > 0) {
+        showToast(`Aligned ${shifted} fertilizing task(s)!`, 'info');
+      }
+      render();
+    }
+
+    function markBatchFertilizeDone() {
+      const batch = getFertilizationBatch();
+      if (!batch) return;
+      const today = todayISO();
+      batch.items.forEach(({ plant, task }) => {
+        task.last_completed_date = today;
+        task.next_due_date = addDaysISO(today, task.base_interval_days);
+        plant.logs.unshift({
+          id: uid('log'),
+          date: today,
+          kind: 'task',
+          taskType: 'Fertilizing',
+          text: 'Completed as part of Batch Fertilize Day.',
+          tags: []
+        });
+      });
+      saveState();
+      showToast(`Marked ${batch.items.length} fertilizing tasks done!`);
+      render();
+    }
+
+    // =========================================================
+    // 4. SMART TIMETABLE SUGGESTIONS ENGINE
+    // =========================================================
+    function analyzeRemarksForSuggestions(plant, tags, freeText) {
+      const text = (freeText || '').toLowerCase();
+      const hasTag = (t) => tags.includes(t);
+      const added = [];
+
+      if (hasTag('White/grey salt crust or crispy edges') || text.includes('crust') || text.includes('crispy') || text.includes('brown tip') || text.includes('salt') || text.includes('burn')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Salt buildup / fertilizer burn',
+          message: 'Sea spray or excess feed detected. Delay Fertilizing by 14 days and queue a Soil Flush immediately.',
+          actionLabel: 'Delay Fert + Flush Now',
+          actionType: 'burn_recovery'
+        });
+      }
+      if (hasTag('Uniformly pale yellow-green leaves') || text.includes('pale yellow') || text.includes('uniformly pale')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Likely Nitrogen shortage',
+          message: 'Shift Vermicompost (Fertilizing) to today and unpause it to restore green foliage.',
+          actionLabel: 'Feed Nitrogen Today',
+          actionType: 'fert_today'
+        });
+      }
+      if (hasTag('Yellow between veins (lower/older leaves)') || text.includes('lower leaf') || text.includes('older leaf') || text.includes('epsom') || text.includes('magnesium')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Magnesium shortage (interveinal chlorosis)',
+          message: 'Yellowing between green veins on older/lower leaves. Apply Epsom salt (1 tsp/L) and switch to monthly.',
+          actionLabel: 'Add Epsom Monthly',
+          actionType: 'epsom_monthly'
+        });
+      }
+      if (hasTag('Yellow between veins (upper/new leaves)') || text.includes('upper leaf') || text.includes('new leaf yellow') || text.includes('iron') || text.includes('manganese')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Iron / Manganese shortage (alkaline lockout)',
+          message: 'Epsom will not fix this. Apply Chelated Micronutrients (DTPA/EDDHA soil drench or EDTA foliar spray).',
+          actionLabel: 'Queue Micronutrients',
+          actionType: 'queue_micronutrients'
+        });
+      }
+      if (hasTag('Citrus leaf miner tunnels') || text.includes('leaf miner') || text.includes('tunnel') || text.includes('curled')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Citrus leaf miner alert',
+          message: 'Queue Neem Oil + mild soap deterrent spray (every 7 days) on soft new flush in the evening.',
+          actionLabel: 'Queue Neem/Soap Spray',
+          actionType: 'leaf_miner_spray'
+        });
+      }
+      if (hasTag('Mealybugs / white cottony spots') || hasTag('Spider mites / fine webbing') || text.includes('mealybug') || text.includes('spider mite') || text.includes('pest') || text.includes('scale') || text.includes('webbing')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Pest alert — protect the plant',
+          message: 'Add an immediate Pest Treatment (mild soap/neem spray every 7 days) and pause Fertilizing.',
+          actionLabel: 'Add Treatment & Pause Fert',
+          actionType: 'pest_protocol'
+        });
+      }
+      if (hasTag('Fruit splitting / drop') || text.includes('split') || text.includes('fruit drop')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Fruit splitting / calcium check',
+          message: 'Keep watering evenly moist to stop rind splitting, and queue Eggshell Extract (calcium) monthly.',
+          actionLabel: 'Add Monthly Calcium',
+          actionType: 'calcium_monthly'
+        });
+      }
+      if (hasTag('Soft caudex / base rot') || text.includes('soft') || text.includes('rot') || text.includes('caudex')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'CRITICAL: Possible caudex / base rot',
+          message: 'Stop all feeding and shelter from rain immediately. Cut back any soft tissue and dust with cinnamon.',
+          actionLabel: 'Pause Fert 60d',
+          actionType: 'pause_fert_60'
+        });
+      }
+      if (hasTag('Leggy / leaning') || text.includes('leggy') || text.includes('leaning') || text.includes('stretch')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Tighten rotation schedule',
+          message: 'Change "Rotate Pot" interval to every 7 days so the plant grows evenly.',
+          actionLabel: 'Set Rotate to 7d',
+          actionType: 'rotate_7d'
+        });
+      }
+      if (hasTag('Dormant / no growth') || text.includes('dormant') || text.includes('no growth')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Plant seems dormant',
+          message: 'Pause Fertilizing for 60 days so roots are not stressed while inactive.',
+          actionLabel: 'Pause Fert 60d',
+          actionType: 'pause_fert_60'
+        });
+      }
+      if (hasTag('Roots out of pot') || text.includes('root bound') || text.includes('roots out')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Root-bound check triggered',
+          message: 'Queue a high-priority "Repot" task (except Bougainvillea, which prefers being slightly root-bound!).',
+          actionLabel: 'Queue Repot Task',
+          actionType: 'queue_repot'
+        });
+      }
+      if (hasTag('Leaves falling / defoliation') || text.includes('falling') || text.includes('defoliation')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Check stems & pests sooner',
+          message: 'Move Pest/Scale Inspection to today. (Normal for Bougainvillea after transport/drought—scratch bark for green.)',
+          actionLabel: 'Inspect Today',
+          actionType: 'inspect_today'
+        });
+      }
+      if (hasTag('Blooming / fruiting') || text.includes('bloom') || text.includes('flower') || text.includes('fruit')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Active blooming / fruiting',
+          message: 'Queue liquid Banana Extract (1:3 dilution) every 21 days to support fruit fill & blooms.',
+          actionLabel: 'Add Banana Extract',
+          actionType: 'banana_liquid'
+        });
+      }
+      if (hasTag('New leaves sprouting') || text.includes('new leaf') || text.includes('new leaves') || text.includes('sprout')) {
+        added.push({
+          id: uid('sug'),
+          plantId: plant.id,
+          plantName: plant.name,
+          title: 'Active growth spurt!',
+          message: 'Unpause Fertilizing (if paused) and shift next feed 3 days earlier to fuel new leaves.',
+          actionLabel: 'Shift Fert Earlier',
+          actionType: 'fert_earlier'
+        });
+      }
+
+      if (added.length > 0) {
+        pendingSuggestions = [...added, ...pendingSuggestions];
+      }
+    }
+
+    function applySuggestion(sugId) {
+      const sug = pendingSuggestions.find(s => s.id === sugId);
+      if (!sug) return;
+      const plant = state.plants.find(p => p.id === sug.plantId);
+      if (!plant) return;
+      const today = todayISO();
+
+      const getOrCreateTask = (type, intervalDays, note) => {
+        let t = plant.tasks.find(x => x.type === type);
+        if (!t) {
+          t = { id: uid('task'), type, base_interval_days: intervalDays, last_completed_date: null, next_due_date: today, paused: false, note: note || '' };
+          plant.tasks.push(t);
+        }
+        return t;
+      };
+
+      if (sug.actionType === 'burn_recovery') {
+        const fert = plant.tasks.find(x => x.type === 'Fertilizing');
+        if (fert) fert.next_due_date = addDaysISO(fert.next_due_date < today ? today : fert.next_due_date, 14);
+        const flush = getOrCreateTask('Soil Flush', 15, 'Flush soil thoroughly ×2-3 to rinse sea spray & fertilizer salts.');
+        flush.next_due_date = today;
+      } else if (sug.actionType === 'fert_today') {
+        const fert = getOrCreateTask('Fertilizing', 28, 'Vermicompost top-dress to restore nitrogen.');
+        fert.paused = false;
+        fert.next_due_date = today;
+      } else if (sug.actionType === 'epsom_monthly') {
+        const epsom = getOrCreateTask('Epsom Salt (Magnesium)', 30, '1 tsp/L poured at pot edge monthly until yellowing clears.');
+        epsom.base_interval_days = 30;
+        epsom.paused = false;
+        epsom.next_due_date = today;
+      } else if (sug.actionType === 'queue_micronutrients') {
+        const micro = getOrCreateTask('Chelated Micronutrients', 180, 'DTPA/EDDHA iron soil drench (or EDTA foliar spray in morning).');
+        micro.paused = false;
+        micro.next_due_date = today;
+      } else if (sug.actionType === 'leaf_miner_spray') {
+        const treat = getOrCreateTask('Pest Treatment', 7, 'Neem oil (5ml) + mild soap (1 tsp) in 1L water. Evening spray on new flush.');
+        treat.next_due_date = today;
+        treat.paused = false;
+      } else if (sug.actionType === 'pest_protocol') {
+        const fert = plant.tasks.find(x => x.type === 'Fertilizing');
+        if (fert) fert.paused = true;
+        const treat = getOrCreateTask('Pest Treatment', 7, 'Mild soap spray (1 tsp/L) on leaf undersides in evening; rinse next morning.');
+        treat.next_due_date = today;
+        treat.paused = false;
+      } else if (sug.actionType === 'calcium_monthly') {
+        const calc = getOrCreateTask('Eggshell Extract (Calcium)', 30, '1 tbsp/L at pot edge monthly; keep watering evenly moist.');
+        calc.base_interval_days = 30;
+        calc.next_due_date = today;
+        calc.paused = false;
+      } else if (sug.actionType === 'rotate_7d') {
+        const rot = getOrCreateTask('Rotating Pot', 7, 'Turn 90° weekly to correct leaning.');
+        rot.base_interval_days = 7;
+        rot.next_due_date = addDaysISO(today, 3);
+      } else if (sug.actionType === 'pause_fert_60') {
+        const fert = plant.tasks.find(x => x.type === 'Fertilizing');
+        if (fert) {
+          fert.paused = true;
+          fert.next_due_date = addDaysISO(today, 60);
+        }
+      } else if (sug.actionType === 'queue_repot') {
+        const repot = getOrCreateTask('Repot', 365, 'Upsize pot 1-2 inches with fresh potting mix.');
+        repot.next_due_date = addDaysISO(today, 2);
+      } else if (sug.actionType === 'inspect_today') {
+        const insp = getOrCreateTask('Pest/Scale Inspection', 21, 'Check undersides of leaves and soil surface.');
+        insp.next_due_date = today;
+      } else if (sug.actionType === 'banana_liquid') {
+        const bf = getOrCreateTask('Banana Extract (Liquid)', 21, '1:3 dilution (or 2 frozen cubes per litre) for active fruiting/bloom.');
+        bf.next_due_date = today;
+        bf.paused = false;
+      } else if (sug.actionType === 'fert_earlier') {
+        const fert = plant.tasks.find(x => x.type === 'Fertilizing');
+        if (fert) {
+          fert.paused = false;
+          const shifted = addDaysISO(fert.next_due_date, -3);
+          fert.next_due_date = shifted < today ? today : shifted;
+        }
+      }
+
+      plant.logs.unshift({
+        id: uid('log'),
+        date: today,
+        kind: 'system',
+        text: `Applied timetable update: ${sug.title} (${sug.actionLabel}).`,
+        tags: []
+      });
+
+      pendingSuggestions = pendingSuggestions.filter(s => s.id !== sugId);
+      saveState();
+      showToast(`Timetable updated for ${plant.name}!`);
+      render();
+    }
+
+    function dismissSuggestion(sugId) {
+      pendingSuggestions = pendingSuggestions.filter(s => s.id !== sugId);
+      render();
+    }
+
+    // =========================================================
+    // 5. NAVIGATION & RENDER ROUTER
+    // =========================================================
+    function setTab(tab) {
+      currentTab = tab;
+      updateNavUI();
+      render();
+    }
+
+    function updateNavUI() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
+          active ? 'bg-forest-tint text-forest font-semibold' : 'text-sage-muted hover:bg-sage-soft hover:text-forest'
+        }`;
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = `nav-btn-mobile flex flex-col items-center justify-center py-2.5 gap-1 text-[10px] font-medium transition ${
+          active ? 'text-forest font-semibold' : 'text-sage-muted'
+        }`;
+      });
+    }
+
+    document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    function render() {
+      const container = document.getElementById('main-content');
+      if (currentTab === 'queue') {
+        container.innerHTML = renderQueueView();
+      } else if (currentTab === 'calendar') {
+        container.innerHTML = renderCalendarView();
+      } else if (currentTab === 'plants') {
+        container.innerHTML = renderPlantsView();
+      } else if (currentTab === 'seeds') {
+        container.innerHTML = renderSeedsView();
+      } else if (currentTab === 'guide') {
+        container.innerHTML = renderGuideView();
+      } else if (currentTab === 'settings') {
+        container.innerHTML = renderSettingsView();
+      }
+    }
+
+    // =========================================================
+    // 6. VIEW: TODAY / CARE QUEUE
+    // =========================================================
+    function markCategoryDone(type, taskIdsJson) {
+      let taskIds = [];
+      try {
+        taskIds = JSON.parse(decodeURIComponent(taskIdsJson));
+      } catch (e) {
+        console.error('Failed to parse task IDs:', e);
+        return;
+      }
+      if (!taskIds.length) return;
+      const today = todayISO();
+      let count = 0;
+
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (taskIds.includes(t.id)) {
+            t.last_completed_date = today;
+            t.next_due_date = addDaysISO(today, t.base_interval_days);
+            p.logs.unshift({
+              id: uid('log'),
+              date: today,
+              kind: 'task',
+              taskType: t.type,
+              text: `Completed via "Done All!" (${t.type}).`,
+              tags: []
+            });
+            count++;
+          }
+        });
+      });
+
+      if (count > 0) {
+        saveState();
+        showToast(`Marked ${count} ${type} task${count === 1 ? '' : 's'} done!`);
+        render();
+      }
+    }
+
+    function renderCategorizedTasks(items) {
+      if (!items.length) return '';
+      const groups = {};
+      items.forEach(item => {
+        const key = item.task.type || 'Other';
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(item);
+      });
+
+      return Object.entries(groups).map(([type, list]) => {
+        const icon = TASK_ICONS[type] || '📋';
+        const encodedIds = encodeURIComponent(JSON.stringify(list.map(i => i.task.id)));
+        const safeType = escapeHtml(type).replace(/'/g, "\\'");
+        return `
+          <details class="group bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm">
+            <summary class="px-4 py-2.5 bg-sage-soft/70 flex items-center justify-between gap-2 cursor-pointer list-none select-none group-open:border-b group-open:border-sage-border">
+              <div class="flex items-center gap-2 text-xs font-bold text-forest uppercase tracking-wider min-w-0">
+                <svg class="w-4 h-4 shrink-0 text-forest transition-transform group-open:rotate-90" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+                <span>${icon}</span>
+                <span class="truncate">${escapeHtml(type)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-forest border border-sage-border">${list.length}</span>
+              </div>
+              <button type="button" onclick="event.preventDefault(); event.stopPropagation(); markCategoryDone('${safeType}', '${encodedIds}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-forest text-white text-[11px] font-semibold hover:bg-forest-dark transition">
+                Done All
+              </button>
+            </summary>
+            <div class="divide-y divide-sage-border">
+              ${list.map(({ plant, task, daysAway }) => {
+                const dueLabel = daysAway < 0
+                  ? `<span class="text-terra font-semibold">${Math.abs(daysAway)}d overdue</span>`
+                  : daysAway === 0
+                    ? `<span class="text-forest font-semibold">Today</span>`
+                    : `<span class="text-sage-muted">In ${daysAway}d (${formatDateShort(task.next_due_date)})</span>`;
+                return `
+                  <div class="p-3.5 flex items-start sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-semibold text-sm text-gray-900">${escapeHtml(plant.name)}</span>
+                        <span class="text-[11px]">${dueLabel}</span>
+                      </div>
+                      ${task.note ? `<p class="text-xs text-sage-muted mt-0.5">${escapeHtml(task.note)}</p>` : ''}
+                    </div>
+                    <button onclick="openCompleteTaskModal('${plant.id}', '${task.id}')" class="shrink-0 px-3 py-1.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark transition">
+                      Done
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </details>
+        `;
+      }).join('');
+    }
+
+    function renderQueueView() {
+      const today = todayISO();
+      const activeVac = getVacationForDate(today);
+      const batch = getFertilizationBatch();
+
+      const overdue = [];
+      const dueSoon = [];
+
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (t.paused) return;
+          const daysAway = diffDays(t.next_due_date, today);
+          if (daysAway < 0) overdue.push({ plant: p, task: t, daysAway });
+          else if (daysAway <= 7) dueSoon.push({ plant: p, task: t, daysAway });
+        });
+      });
+
+      overdue.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
+      dueSoon.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
+
+      const vacationBanner = activeVac ? `
+        <div class="mb-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-bold text-amber-900">🏖️ Vacation Mode Active: ${escapeHtml(activeVac.label)}</div>
+            <p class="text-xs text-amber-800 mt-0.5">Watering only through ${formatDateShort(activeVac.end)}. Non-watering care tasks are shifted forward.</p>
+          </div>
+        </div>
+      ` : '';
+
+      const suggestionsHTML = pendingSuggestions.length > 0 ? `
+        <div class="mb-5 space-y-2.5">
+          ${pendingSuggestions.map(s => `
+            <div class="bg-terra-tint border border-terra/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+              <div>
+                <div class="text-xs font-bold text-terra uppercase tracking-wider">Suggested Timetable Update • ${escapeHtml(s.plantName)}</div>
+                <div class="text-sm font-semibold text-gray-900 mt-0.5">${escapeHtml(s.title)}</div>
+                <p class="text-xs text-gray-700 mt-0.5">${escapeHtml(s.message)}</p>
+              </div>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="applySuggestion('${s.id}')" class="px-3 py-1.5 rounded-xl bg-terra text-white text-xs font-semibold hover:opacity-90">${escapeHtml(s.actionLabel)}</button>
+                <button onclick="dismissSuggestion('${s.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-sage-border text-gray-700 text-xs font-semibold">Keep Current</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const batchHTML = batch ? `
+        <div class="mb-5 bg-batch-tint border border-batch-border rounded-2xl p-4 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-batch uppercase tracking-wider">Smart Fertilization Batch</div>
+              <div class="text-sm font-bold text-gray-900 mt-0.5">${batch.items.length} plants due within ±${state.settings.clubWindowDays || 7} days (${formatDateShort(batch.targetDate)})</div>
+              <p class="text-xs text-gray-700 mt-1">${batch.items.map(i => escapeHtml(i.plant.name)).join(', ')}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              ${!batch.allAligned ? `<button onclick="clubFertilizingTasks()" class="px-3 py-2 rounded-xl bg-white border border-batch-border text-batch text-xs font-semibold hover:bg-white/80">Club to ${formatDateShort(batch.targetDate)}</button>` : ''}
+              <button onclick="markBatchFertilizeDone()" class="px-3 py-2 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-90">Mark Batch Done</button>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="mb-5">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Care Queue</h2>
+          <p class="text-xs text-sage-muted mt-0.5">${overdue.length} overdue • ${dueSoon.length} due in the next 7 days</p>
+        </div>
+
+        ${vacationBanner}
+        ${suggestionsHTML}
+        ${batchHTML}
+
+        ${overdue.length > 0 ? `
+          <section class="mb-6 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-terra">Overdue (${overdue.length})</h3>
+            ${renderCategorizedTasks(overdue)}
+          </section>
+        ` : ''}
+
+        <section class="space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest">Due This Week (${dueSoon.length})</h3>
+          ${dueSoon.length > 0
+            ? renderCategorizedTasks(dueSoon)
+            : `<div class="bg-white border border-sage-border rounded-2xl p-8 text-center shadow-sm">
+                <div class="text-3xl mb-2">🌿</div>
+                <p class="text-sm font-semibold text-gray-800">All caught up for the week!</p>
+                <p class="text-xs text-sage-muted mt-1">Check the Calendar or log an observation on any plant.</p>
+              </div>`
+          }
+        </section>
+      `;
+    }
+
+    // =========================================================
+    // 7. VIEW: CALENDAR
+    // =========================================================
+    function changeCalendarMonth(delta) {
+      calendarMonthOffset += delta;
+      render();
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDate = dateStr;
+      render();
+    }
+
+    function renderCalendarView() {
+      const base = new Date();
+      base.setDate(1);
+      base.setMonth(base.getMonth() + calendarMonthOffset);
+      const year = base.getFullYear();
+      const month = base.getMonth();
+      const monthName = base.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = todayISO();
+
+      const tasksByDate = {};
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (t.paused || !t.next_due_date) return;
+          if (!tasksByDate[t.next_due_date]) tasksByDate[t.next_due_date] = [];
+          tasksByDate[t.next_due_date].push({ plant: p, task: t, daysAway: diffDays(t.next_due_date, today) });
+        });
+      });
+
+      const cells = [];
+      for (let i = 0; i < firstDayOfWeek; i++) {
+        cells.push('<div class="h-14 md:h-16"></div>');
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const list = tasksByDate[dStr] || [];
+        const vac = getVacationForDate(dStr);
+        const isSelected = dStr === selectedCalendarDate;
+        const isToday = dStr === today;
+        cells.push(`
+          <button onclick="selectCalendarDate('${dStr}')" class="h-14 md:h-16 p-1.5 rounded-xl border text-left flex flex-col justify-between transition ${
+            isSelected
+              ? 'border-forest bg-forest-tint ring-1 ring-forest'
+              : vac
+                ? 'border-amber-200 bg-amber-50'
+                : 'border-sage-border bg-white hover:bg-sage-soft/60'
+          }">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-semibold ${isToday ? 'text-white bg-forest rounded-full w-5 h-5 flex items-center justify-center' : 'text-gray-800'}">${day}</span>
+              ${vac ? '<span class="text-[10px]">🏖️</span>' : ''}
+            </div>
+            ${list.length > 0 ? `<div class="text-[10px] font-bold text-forest bg-sage-soft px-1.5 py-0.5 rounded-md w-fit">${list.length} task${list.length === 1 ? '' : 's'}</div>` : ''}
+          </button>
+        `);
+      }
+
+      const selectedTasks = tasksByDate[selectedCalendarDate] || [];
+      const selectedVac = getVacationForDate(selectedCalendarDate);
+
+      return `
+        <div class="mb-5 flex items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Calendar</h2>
+            <p class="text-xs text-sage-muted mt-0.5">Tap any date to inspect scheduled care tasks</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-xl border border-sage-border bg-white text-sm font-bold hover:bg-sage-soft">‹</button>
+            <span class="text-xs sm:text-sm font-semibold text-gray-800 min-w-[120px] text-center">${monthName}</span>
+            <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-xl border border-sage-border bg-white text-sm font-bold hover:bg-sage-soft">›</button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-sage-border rounded-2xl p-3 md:p-4 shadow-sm mb-5">
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-sage-muted mb-2">
+            <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1">
+            ${cells.join('')}
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-forest">${formatDateShort(selectedCalendarDate)} (${selectedTasks.length})</h3>
+            ${selectedVac ? `<span class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">🏖️ ${escapeHtml(selectedVac.label)}</span>` : ''}
+          </div>
+          ${selectedTasks.length > 0
+            ? renderCategorizedTasks(selectedTasks)
+            : `<div class="bg-white border border-sage-border rounded-2xl p-6 text-center text-xs text-sage-muted">No care tasks scheduled for ${formatDateShort(selectedCalendarDate)}.</div>`
+          }
+        </div>
+
+        <div class="mt-6 bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
+          <h3 class="font-semibold text-base text-gray-900">Vacation Days (Watering Only)</h3>
+          <p class="text-xs text-sage-muted mt-1">During vacation days, plants will only be watered. Adding a vacation automatically shifts any scheduled care tasks to the day after you return.</p>
+          <form onsubmit="addVacation(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" name="label" placeholder="Label (e.g., Goa Trip)" class="px-3 py-2 rounded-xl border border-sage-border text-xs focus:outline-none focus:ring-2 focus:ring-forest" />
+            <input type="date" name="start" required value="${todayISO()}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
+            <input type="date" name="end" required value="${addDaysISO(todayISO(), 4)}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shadow-sm">+ Add Vacation</button>
+          </form>
+          ${(state.vacations || []).length > 0 ? `
+            <div class="mt-4 space-y-2">
+              ${(state.vacations || []).sort((a, b) => a.start.localeCompare(b.start)).map(v => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                  <div>
+                    <span class="font-semibold text-amber-900">🏖️ ${escapeHtml(v.label)}</span>
+                    <span class="text-amber-800 ml-1.5">${formatDateShort(v.start)} – ${formatDateShort(v.end)}</span>
+                  </div>
+                  <button onclick="removeVacation('${v.id}')" class="text-amber-900 hover:text-red-600 font-semibold px-2 py-0.5 rounded">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="mt-3 text-[11px] text-sage-muted">No vacation periods added yet.</p>`}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 8. VIEW: MY PLANTS (FILTERABLE LIST)
+    // =========================================================
+    function setPlantsFilter(key, value) {
+      plantsFilter[key] = value;
+      render();
+    }
+
+    function clearPlantsFilters() {
+      plantsFilter = { search: '', category: 'All', size: 'All', location: 'All', groupBySpecies: plantsFilter.groupBySpecies };
+      render();
+    }
+
+    function toggleGroupBySpecies() {
+      plantsFilter.groupBySpecies = !plantsFilter.groupBySpecies;
+      render();
+    }
+
+    function toggleShowArchived() {
+      state.settings.showArchived = !state.settings.showArchived;
+      saveState();
+      render();
+    }
+
+    function duplicatePlant(plantId) {
+      const orig = state.plants.find(p => p.id === plantId);
+      if (!orig) return;
+      const clone = {
+        ...JSON.parse(JSON.stringify(orig)),
+        id: uid('p'),
+        name: `${orig.name} (Copy)`,
+        dateAdded: todayISO(),
+        archived: false,
+        tasks: (orig.tasks || []).map(t => ({ ...t, id: uid('task'), last_completed_date: null })),
+        logs: [{ id: uid('log'), date: todayISO(), kind: 'system', text: `Duplicated from ${orig.name}.`, tags: [] }]
+      };
+      state.plants.unshift(clone);
+      saveState();
+      render();
+      openEditPlantModal(clone.id);
+    }
+
+    function renderPlantRow(p) {
+      const activeTasks = (p.tasks || []).filter(t => !t.paused).length;
+      return `
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${p.archived ? 'opacity-60' : ''}">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="font-semibold text-sm text-gray-900">${escapeHtml(p.name)}</h4>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-soft text-forest">${escapeHtml(p.category)}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white border border-sage-border text-gray-600">${escapeHtml(p.size)}</span>
+              ${p.archived ? '<span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700">Archived</span>' : ''}
+            </div>
+            ${p.species ? `<p class="text-xs text-sage-muted italic mt-0.5 truncate">${escapeHtml(p.species)}</p>` : ''}
+            <p class="text-[11px] text-gray-500 mt-1 truncate">📍 ${escapeHtml(p.location || 'No location')} • ${activeTasks} active task${activeTasks === 1 ? '' : 's'}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            ${!p.archived ? `
+              <button onclick="openPhotoAnalyzeModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-batch-tint text-batch text-[11px] font-semibold hover:opacity-80">📷 Scan</button>
+              <button onclick="openObservationModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-tint text-forest text-[11px] font-semibold hover:bg-forest hover:text-white transition">+ Observe</button>
+              <button onclick="duplicatePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Duplicate</button>
+              <button onclick="openEditPlantModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Edit</button>
+              <button onclick="openHistoryModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">History</button>
+              <button onclick="archivePlant('${p.id}')" class="px-2 py-1.5 rounded-lg text-[11px] font-semibold text-terra hover:bg-terra-tint">Archive</button>
+            ` : `
+              <button onclick="restorePlant('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest text-white text-[11px] font-semibold">Restore</button>
+              <button onclick="deletePlantPermanently('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 text-[11px] font-semibold">Delete</button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPlantsView() {
+      const showArchived = Boolean(state.settings.showArchived);
+      const q = (plantsFilter.search || '').toLowerCase().trim();
+      const filtered = state.plants.filter(p => {
+        if (!showArchived && p.archived) return false;
+        if (plantsFilter.category !== 'All' && p.category !== plantsFilter.category) return false;
+        if (plantsFilter.size !== 'All' && p.size !== plantsFilter.size) return false;
+        if (plantsFilter.location !== 'All' && p.location !== plantsFilter.location) return false;
+        if (q) {
+          const hay = `${p.name} ${p.species || ''} ${p.location || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listHTML = (() => {
+        if (!filtered.length) {
+          return `<div class="bg-white border border-sage-border rounded-2xl p-8 text-center text-xs text-sage-muted">No plants match your current filters.</div>`;
+        }
+        if (plantsFilter.groupBySpecies) {
+          const groups = {};
+          filtered.forEach(p => {
+            const key = (p.species || p.category || 'Other').trim();
+            if (!groups[key]) groups[key] = [];
+            groups[key].push(p);
+          });
+          return Object.entries(groups).map(([species, list]) => `
+            <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm mb-3">
+              <div class="px-4 py-2 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between">
+                <span class="text-xs font-bold text-forest">${escapeHtml(species)}</span>
+                <span class="text-[11px] font-semibold text-sage-muted">${list.length} plant${list.length === 1 ? '' : 's'}</span>
+              </div>
+              <div class="divide-y divide-sage-border">
+                ${list.map(renderPlantRow).join('')}
+              </div>
+            </div>
+          `).join('');
+        }
+        return `<div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm divide-y divide-sage-border">${filtered.map(renderPlantRow).join('')}</div>`;
+      })();
+
+      return `
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">My Plants</h2>
+            <p class="text-xs text-sage-muted mt-0.5">${filtered.length} shown</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleGroupBySpecies()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${plantsFilter.groupBySpecies ? 'bg-forest text-white border-forest' : 'bg-white border-sage-border text-gray-700 hover:bg-sage-soft'}">
+              ${plantsFilter.groupBySpecies ? '✓ Grouped by Species' : 'Group by Species'}
+            </button>
+            <button onclick="toggleShowArchived()" class="px-3 py-2 rounded-xl border text-xs font-semibold transition ${showArchived ? 'bg-gray-800 text-white border-gray-800' : 'bg-white border-sage-border text-gray-700 hover:bg-sage-soft'}">
+              ${showArchived ? 'Hide Archived' : 'Show Archived'}
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-sage-border rounded-2xl p-3.5 shadow-sm mb-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <input type="text" value="${escapeHtml(plantsFilter.search)}" oninput="setPlantsFilter('search', this.value)" placeholder="Search name or species..." class="px-3 py-2 rounded-xl border border-sage-border text-xs focus:outline-none focus:ring-2 focus:ring-forest" />
+          <select onchange="setPlantsFilter('category', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Categories</option>
+            ${CATEGORIES.map(c => `<option value="${c}" ${plantsFilter.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+          </select>
+          <select onchange="setPlantsFilter('size', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Sizes</option>
+            ${SIZES.map(s => `<option value="${s}" ${plantsFilter.size === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+          <select onchange="setPlantsFilter('location', this.value)" class="px-3 py-2 rounded-xl border border-sage-border bg-white text-xs">
+            <option value="All">All Locations</option>
+            ${LOCATIONS.map(loc => `<option value="${escapeHtml(loc)}" ${plantsFilter.location === loc ? 'selected' : ''}>${escapeHtml(loc)}</option>`).join('')}
+          </select>
+          <button onclick="clearPlantsFilters()" class="px-3 py-2 rounded-xl bg-sage-soft text-forest text-xs font-semibold hover:bg-sage-border">Clear Filters</button>
+        </div>
+
+        ${listHTML}
+      `;
+    }
+
+    // =========================================================
+    // 8b. VIEW: SEEDS & GERMINATION TRACKER
+    // =========================================================
+    function getSeedHealthStatus(seed) {
+      if (seed.stage === 'Transplanted') return { label: 'Graduated', cls: 'bg-batch-tint text-batch' };
+      const daysElapsed = Math.max(0, diffDays(todayISO(), seed.sownDate));
+      const expected = Number(seed.expectedGermDays) || 14;
+      if (seed.stage === 'Sown') {
+        if (daysElapsed > expected) return { label: `Overdue (${daysElapsed - expected}d past)`, cls: 'bg-terra-tint text-terra' };
+        if (daysElapsed >= Math.max(1, expected - 2)) return { label: 'Due soon', cls: 'bg-amber-50 text-amber-800' };
+        return { label: 'Germinating', cls: 'bg-sage-soft text-forest' };
+      }
+      return { label: 'Growing well', cls: 'bg-emerald-50 text-emerald-800' };
+    }
+
+    function renderSeedsView() {
+      const seeds = state.seeds || [];
+      const activeCount = seeds.filter(s => s.stage !== 'Transplanted').length;
+      const overdueCount = seeds.filter(s => s.stage === 'Sown' && diffDays(todayISO(), s.sownDate) > (Number(s.expectedGermDays) || 14)).length;
+
+      return `
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Seed Tracker</h2>
+            <p class="text-xs text-sage-muted mt-0.5">
+              <span class="font-semibold text-forest">${activeCount}</span> active batch${activeCount === 1 ? '' : 'es'}
+              ${overdueCount > 0 ? ` • <span class="font-semibold text-terra">${overdueCount} overdue for sprouting</span>` : ''}
+            </p>
+          </div>
+          <button onclick="openAddSeedModal()" class="px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm hover:bg-forest-dark">+ Sow Seeds</button>
+        </div>
+
+        ${seeds.length === 0
+          ? `<div class="bg-white border border-sage-border rounded-2xl p-10 text-center shadow-sm">
+              <div class="text-3xl mb-2">🌱</div>
+              <p class="text-sm font-medium text-gray-700">No seeds being tracked yet.</p>
+              <p class="text-xs text-sage-muted mt-1">Record newly sown seeds to monitor germination timelines and growth progress.</p>
+              <button onclick="openAddSeedModal()" class="mt-4 px-4 py-2 rounded-xl bg-forest text-white text-xs font-semibold shadow-sm hover:bg-forest-dark">+ Sow Your First Seed Batch</button>
+            </div>`
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${seeds.map(s => {
+                const stageIdx = Math.max(0, SEED_STAGES.findIndex(st => st.id === s.stage));
+                const stageMeta = SEED_STAGES[stageIdx] || SEED_STAGES[0];
+                const daysElapsed = Math.max(0, diffDays(todayISO(), s.sownDate));
+                const health = getSeedHealthStatus(s);
+                const progressPct = Math.round(((stageIdx + 1) / SEED_STAGES.length) * 100);
+                return `
+                  <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3">
+                    <div>
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                          <h3 class="font-display font-bold text-base text-gray-900 truncate">${escapeHtml(s.name)}</h3>
+                          <p class="text-xs text-sage-muted italic truncate">${escapeHtml(s.species || s.category)}</p>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full ${health.cls}">${health.label}</span>
+                      </div>
+
+                      <div class="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-gray-600">
+                        <span class="px-2 py-0.5 rounded-lg border ${stageMeta.color} font-semibold">${stageMeta.icon} ${escapeHtml(stageMeta.label)}</span>
+                        <span>Sown: <b>${formatDateShort(s.sownDate)}</b> (${daysElapsed}d ago)</span>
+                        <span>• Expected sprout: <b>${s.expectedGermDays}d</b></span>
+                      </div>
+
+                      <div class="mt-3">
+                        <div class="w-full h-1.5 bg-sage-soft rounded-full overflow-hidden">
+                          <div class="h-full bg-forest rounded-full transition-all" style="width:${progressPct}%"></div>
+                        </div>
+                        <div class="mt-1 flex justify-between text-[10px] text-sage-muted">
+                          <span>Sown</span>
+                          <span>Sprouted</span>
+                          <span>True Leaves</span>
+                          <span>Ready</span>
+                        </div>
+                      </div>
+
+                      ${s.location ? `<p class="text-[11px] text-gray-500 mt-2 truncate">📍 ${escapeHtml(s.location)}</p>` : ''}
+                      ${s.notes ? `<p class="text-xs text-gray-700 mt-2 bg-sage-bg px-3 py-2 rounded-xl border border-sage-border">${escapeHtml(s.notes)}</p>` : ''}
+                    </div>
+
+                    <div class="pt-2 border-t border-sage-border flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap gap-1.5">
+                        ${s.stage !== 'Transplanted' ? `
+                          <button onclick="openSeedLogModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-tint text-forest text-[11px] font-semibold hover:bg-forest hover:text-white transition">+ Log Growth</button>
+                          <button onclick="advanceSeedStage('${s.id}')" class="px-2.5 py-1.5 rounded-lg border border-sage-border bg-white text-[11px] font-semibold text-gray-700 hover:bg-sage-soft">Next Stage →</button>
+                        ` : ''}
+                        ${s.stage === 'Ready to Transplant' ? `
+                          <button onclick="graduateSeedToPlant('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-batch text-white text-[11px] font-semibold hover:opacity-90">Graduate to Plant</button>
+                        ` : ''}
+                      </div>
+                      <button onclick="deleteSeed('${s.id}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-terra hover:bg-terra-tint">Remove</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>`
+        }
+      `;
+    }
+
+    function openAddSeedModal() {
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl text-forest">Sow New Seeds</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitAddSeed(event)" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Seed Name *</label>
+            <input name="name" required placeholder="e.g., Cherry Tomato Seeds" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
+            <input name="species" list="seed-species-options" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('seed-species-options')}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
+              <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Expected Germ. (Days)</label>
+              <input type="number" name="expectedGermDays" min="1" max="180" value="10" required class="w-full px-3 py-2.5 rounded-xl border border-sage-border text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Sown Date</label>
+              <input type="date" name="sownDate" value="${todayISO()}" required class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Location</label>
+              <select name="location" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${LOCATIONS.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes (medium, count, etc.)</label>
+            <textarea name="notes" rows="2" placeholder="e.g., 6 seeds in cocopeat tray, covered lightly." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm">Save Seed Batch</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitAddSeed(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if (!Array.isArray(state.seeds)) state.seeds = [];
+      const newSeed = {
+        id: uid('seed'),
+        name: fd.get('name').trim(),
+        species: (fd.get('species') || '').trim(),
+        category: fd.get('category'),
+        sownDate: fd.get('sownDate'),
+        expectedGermDays: Number(fd.get('expectedGermDays')) || 10,
+        location: fd.get('location'),
+        notes: (fd.get('notes') || '').trim(),
+        stage: 'Sown',
+        logs: [{ id: uid('slog'), date: fd.get('sownDate'), text: 'Seeds sown.' }]
+      };
+      state.seeds.unshift(newSeed);
+      saveState();
+      closeModal();
+      showToast(`Started tracking ${newSeed.name}!`);
+      render();
+    }
+
+    function advanceSeedStage(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const idx = SEED_STAGES.findIndex(st => st.id === seed.stage);
+      if (idx >= 0 && idx < SEED_STAGES.length - 1) {
+        const nextStage = SEED_STAGES[idx + 1].id;
+        seed.stage = nextStage;
+        seed.logs = seed.logs || [];
+        seed.logs.unshift({ id: uid('slog'), date: todayISO(), text: `Moved to stage: ${nextStage}.` });
+        saveState();
+        showToast(`${seed.name} → ${nextStage}!`, 'info');
+        render();
+      }
+    }
+
+    function openSeedLogModal(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">Growth Log</h3>
+            <p class="text-xs text-sage-muted">${escapeHtml(seed.name)} • Stage: ${escapeHtml(seed.stage)}</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitSeedLog(event, '${seed.id}')" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Update Stage</label>
+            <select name="stage" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+              ${SEED_STAGES.map(st => `<option value="${st.id}" ${st.id === seed.stage ? 'selected' : ''}>${st.icon} ${st.label}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Growth Observation *</label>
+            <textarea name="text" required rows="2" placeholder="e.g., 3 out of 6 seeds sprouted, looking sturdy and green." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-sage-border text-sm font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-forest text-white text-sm font-semibold">Save Update</button>
+          </div>
+        </form>
+        ${(seed.logs || []).length > 0 ? `
+          <div class="px-5 pb-5 space-y-2 max-h-48 overflow-y-auto border-t border-sage-border pt-3">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-sage-muted">History</div>
+            ${seed.logs.map(l => `
+              <div class="text-xs bg-sage-bg px-3 py-2 rounded-xl border border-sage-border">
+                <span class="font-semibold text-forest">${formatDateShort(l.date)}:</span> ${escapeHtml(l.text)}
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `);
+    }
+
+    function submitSeedLog(e, seedId) {
+      e.preventDefault();
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const fd = new FormData(e.target);
+      seed.stage = fd.get('stage');
+      seed.logs = seed.logs || [];
+      seed.logs.unshift({
+        id: uid('slog'),
+        date: todayISO(),
+        text: fd.get('text').trim()
+      });
+      saveState();
+      closeModal();
+      showToast('Seed growth update saved!');
+      render();
+    }
+
+    function graduateSeedToPlant(seedId) {
+      const seed = (state.seeds || []).find(s => s.id === seedId);
+      if (!seed) return;
+      const newPlant = {
+        id: uid('p'),
+        name: seed.name.replace(/\s*seeds?\s*$/i, '').trim() || seed.name,
+        species: seed.species || '',
+        category: seed.category,
+        size: 'Small',
+        location: seed.location || LOCATIONS[0],
+        dateAdded: todayISO(),
+        archived: false,
+        tasks: createDefaultTasks(seed.category, 'Small', 0),
+        logs: [{ id: uid('log'), date: todayISO(), kind: 'system', text: `Graduated from Seed Tracker (sown ${formatDateShort(seed.sownDate)}).`, tags: ['New leaves sprouting'] }]
+      };
+      state.plants.unshift(newPlant);
+      seed.stage = 'Transplanted';
+      seed.logs = seed.logs || [];
+      seed.logs.unshift({ id: uid('slog'), date: todayISO(), text: 'Graduated to My Plants collection!' });
+      saveState();
+      showToast(`${newPlant.name} moved to My Plants!`, 'info');
+      render();
+    }
+
+    function deleteSeed(seedId) {
+      state.seeds = (state.seeds || []).filter(s => s.id !== seedId);
+      saveState();
+      showToast('Seed batch removed.');
+      render();
+    }
+
+    // =========================================================
+    // 8c. VIEW: CARE GUIDE (TASKS, FERTILIZERS, TIPS)
+    // =========================================================
+    function renderGuideView() {
+      const tasks = [
+        { icon: '🌿', name: 'Fertilizing (Vermicompost)', desc: 'Spread a generous handful dry as a thin top-dress. Keep 1 inch clear of stems and well clear of the adenium caudex. Water in thoroughly. Skip once buds appear on flowering plants (except citrus).' },
+        { icon: '🚿', name: 'Soil Flush', desc: 'Water until it runs freely from the drainage holes, 2–3 times over. Sea spray deposits salt on coastal balconies even when you are not feeding. Citrus need this twice a month.' },
+        { icon: '🧂', name: 'Epsom Salt (Magnesium)', desc: 'Dissolve 1 tsp per litre of water and pour at the pot edge (always water plain first). Default every 2 months for citrus; switch to monthly only if older/lower leaves yellow between green veins.' },
+        { icon: '💧', name: 'Chelated Micronutrients', desc: 'Follow pack dose in Oct & Mar for citrus. In alkaline coastal soil/water, use Iron-DTPA or EDDHA as a soil drench—or apply EDTA as an early-morning foliar spray.' },
+        { icon: '🍌', name: 'Banana Extract (Liquid)', desc: 'Reserved for actively fruiting plants (like Sweet Lime). Simmer 1 tbsp banana peel powder in 1 cup water for 10 min, cool, strain, and dilute 1:3 with water (or dissolve 2 frozen cubes in 1L).' },
+        { icon: '🥚', name: 'Eggshell Extract (Calcium)', desc: 'Flour-fine dry eggshell powder reacted overnight with 1–2 tbsp citric acid (tatri) in warm water until fizzing stops. Strain and dilute 1 tbsp/L at the pot edge. Freeze extras in an ice tray.' },
+        { icon: '🛡️', name: 'Pest / Leaf Miner Treatment', desc: 'Mild soap spray (1 tsp/L) on leaf undersides in the evening; rinse next morning. For citrus leaf miner on soft new flush, add 5 ml cold-pressed neem oil + 1 tsp mild soap per litre.' },
+        { icon: '✂️', name: 'Pruning / Deadheading', desc: 'Remove spent flowers before they set seed to trigger more buds. Prune bougainvillea hard by about 1/3 after each bloom flush since it flowers on new growth.' },
+        { icon: '☀️', name: 'Drought Cycle Check', desc: 'For bougainvillea in late Jan & Sep: let the soil dry until leaves just begin to droop, then water deeply. This mild stress triggers bract formation better than any fertiliser.' },
+        { icon: '🔄', name: 'Rotating Pot', desc: 'Turn pots 90° every 1–2 weeks so all sides receive even light and stems stay upright instead of leaning.' },
+        { icon: '🧽', name: 'Leaf Cleaning / Dusting', desc: 'Wipe broad foliage leaves gently with a damp cloth in the morning to clear dust and sea-spray salt.' },
+        { icon: '🪴', name: 'Repotting Check', desc: 'Check drainage holes for circling roots. Do NOT up-pot bougainvillea in October—it blooms better slightly root-bound; just refresh the topsoil.' }
+      ];
+
+      const fertilizers = [
+        { name: 'Vermicompost', role: 'Nitrogen & general feed', form: 'Dry top-dress', note: 'Slow release and rebuilds potting mix. Every 4 wks for citrus; 6–8 wks for foliage/flowering; once/yr (Sep) for succulents & adenium.' },
+        { name: 'Banana Peel Powder / Liquid', role: 'Potassium (flowers & fruit)', form: 'Dry powder or liquid extract', note: 'Dry powder scratched 1" into soil (so humidity doesn\'t draw ants). Liquid extract is faster-acting for fruit sizing. Do not overdo—competes with Mg & Ca.' },
+        { name: 'Rock Phosphate', role: 'Phosphorus (flower initiation)', form: 'Dry (Oct & Jan)', note: '1 tbsp per 8–10" pot, mixed into vermicompost to help unlock phosphorus in alkaline soil. Slow release—needs months of lead time.' },
+        { name: 'Eggshell Extract (Calcium Citrate)', role: 'Calcium (fruiting plants only)', form: 'Liquid (1 tbsp/L)', note: 'Plain crushed shells do NOT dissolve in alkaline coastal soil. Use citric acid reaction instead, or gypsum as a shop-bought shortcut.' },
+        { name: 'Epsom Salt (MgSO₄·7H₂O)', role: 'Magnesium', form: 'Liquid (1 tsp/L)', note: 'Buy pharmacy heptahydrate crystals—avoid scented bath salts. Halve the dose if using anhydrous magnesium sulphate.' },
+        { name: 'Chelated Micronutrient Mix', role: 'Iron, zinc, manganese, boron', form: 'Soil drench or foliar', note: 'The one store-bought essential for container citrus in alkaline coastal soil. Prevents pale yellow upper leaves with green veins.' }
+      ];
+
+      const diagnostics = [
+        { sign: 'White or grey crust on topsoil + brown crispy leaf edges', meaning: 'Salt buildup (sea spray / overfeeding). Flush harder, delay feed.' },
+        { sign: 'Uniformly pale yellow-green leaves, slow growth', meaning: 'Nitrogen shortage. Vermicompost top-dress.' },
+        { sign: 'Yellow between green veins, older/lower leaves first', meaning: 'Magnesium shortage. Epsom salt (1 tsp/L).' },
+        { sign: 'Yellow between green veins, new/upper leaves first', meaning: 'Iron or manganese lockout. Chelated micronutrients—Epsom won\'t fix this.' }
+      ];
+
+      return `
+        <div class="mb-6">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Care Guide & Fertilizers</h2>
+          <p class="text-xs text-sage-muted mt-0.5">Quick reference tailored to a west-facing seaside balcony in Mumbai</p>
+        </div>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">1. How to Do Each Plant Care Task</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${tasks.map(t => `
+              <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+                <div class="flex items-center gap-2 font-semibold text-sm text-gray-900">
+                  <span>${t.icon}</span>
+                  <span>${escapeHtml(t.name)}</span>
+                </div>
+                <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${escapeHtml(t.desc)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">2. Fertilizers & Soil Inputs</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${fertilizers.map(f => `
+              <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-semibold text-sm text-forest">${escapeHtml(f.name)}</div>
+                  <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-soft text-forest">${escapeHtml(f.form)}</span>
+                </div>
+                <div class="text-[11px] font-medium text-terra mt-0.5">${escapeHtml(f.role)}</div>
+                <p class="text-xs text-gray-700 mt-1.5 leading-relaxed">${escapeHtml(f.note)}</p>
+              </div>
+            `).join('')}
+          </div>
+          <div class="mt-3 bg-terra-tint border border-terra/30 rounded-2xl p-3.5 text-xs text-gray-800">
+            <span class="font-bold text-terra">Avoid:</span> Muriate of potash (MOP / potassium chloride—adds salt stress to citrus), scented bath salts, wet banana peels sitting on damp topsoil, and feeding stressed/newly repotted plants (wait 3–4 weeks).
+          </div>
+        </section>
+
+        <section class="mb-8">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">3. Telling the Four Yellowing/Burn Problems Apart</h3>
+          <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm divide-y divide-sage-border">
+            ${diagnostics.map(d => `
+              <div class="p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-4 text-xs">
+                <div class="font-semibold text-gray-900">${escapeHtml(d.sign)}</div>
+                <div class="text-forest font-medium">${escapeHtml(d.meaning)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <section>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-forest mb-3">4. Balcony Tips & Tricks</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-700">
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Water first, pour at the edge</div>
+              Always give plain water before any liquid feed to prevent root burn, and pour at the pot edge in the early morning so sun doesn't scorch wet leaves.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Mulch every pot</div>
+              A 2-inch layer of coco husk chips or dry leaves keeps the root zone ~5°C cooler in west sun and stops sea wind from crusting the topsoil.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">50% shade net (April–May)</div>
+              Protects sun-lovers and thin-canopy citrus during peak heat. Adenium and succulents can stay in full sun; Moon cactus always needs indirect/morning light only.
+            </div>
+            <div class="bg-white border border-sage-border rounded-2xl p-4 shadow-sm">
+              <div class="font-semibold text-gray-900 mb-1">Monsoon survival for succulents</div>
+              Humidity and standing wet kill succulents faster than summer heat. Never feed them during monsoon, and shelter adenium/succulents from direct rain.
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================
+    // 9. VIEW: SETTINGS / DATA
+    // =========================================================
+    function updateClubWindow(val) {
+      state.settings.clubWindowDays = Number(val);
+      saveState();
+      showToast(`Fertilization clubbing window set to ±${val} days.`, 'info');
+      render();
+    }
+
+    function exportJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plantcare-backup-${todayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON exported!');
+    }
+
+    function csvCell(val) {
+      const s = String(val == null ? '' : val);
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    function exportCSV() {
+      const rows = [
+        [
+          'Record Type', 'Plant Name', 'Species', 'Category', 'Size', 'Location',
+          'Status', 'Task / Log Type', 'Interval (Days)', 'Last Completed / Log Date',
+          'Next Due Date', 'Paused', 'Tags', 'Notes / Remarks'
+        ].map(csvCell).join(',')
+      ];
+
+      state.plants.forEach(p => {
+        const status = p.archived ? 'Archived' : 'Active';
+        rows.push([
+          'Plant', p.name, p.species || '', p.category, p.size, p.location || '',
+          status, '', '', p.dateAdded || '', '', '', '',
+          `Active tasks: ${p.tasks.filter(t => !t.paused).length}, Logs: ${p.logs.length}`
+        ].map(csvCell).join(','));
+
+        (p.tasks || []).forEach(t => {
+          rows.push([
+            'Task', p.name, p.species || '', p.category, p.size, p.location || '',
+            status, t.type, t.base_interval_days, t.last_completed_date || '',
+            t.next_due_date || '', t.paused ? 'Yes' : 'No', '', t.note || ''
+          ].map(csvCell).join(','));
+        });
+
+        (p.logs || []).forEach(l => {
+          rows.push([
+            'Log', p.name, p.species || '', p.category, p.size, p.location || '',
+            status, l.taskType || l.kind || 'log', '', l.date || '', '', '',
+            (l.tags || []).join('; '), l.text || ''
+          ].map(csvCell).join(','));
+        });
+      });
+
+      const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `plantcare-spreadsheet-${todayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Spreadsheet CSV exported!');
+    }
+
+    function exportExcel() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Excel library not loaded yet. Check your internet connection.', 'error');
+        return;
+      }
+
+      const plantRows = state.plants.map(p => ({
+        'Plant ID': p.id,
+        'Plant Name': p.name,
+        'Species': p.species || '',
+        'Category': p.category,
+        'Size': p.size,
+        'Location': p.location || '',
+        'Status': p.archived ? 'Archived' : 'Active',
+        'Photo': '',
+        'Date Added': p.dateAdded || ''
+      }));
+
+      const taskRows = [];
+      state.plants.forEach(p => {
+        (p.tasks || []).forEach(t => {
+          taskRows.push({
+            'Task ID': t.id,
+            'Plant ID': p.id,
+            'Task Type': t.type,
+            'Interval (Days)': t.base_interval_days,
+            'Last Completed': t.last_completed_date || '',
+            'Next Due Date': t.next_due_date || '',
+            'Paused': t.paused ? 'TRUE' : 'FALSE',
+            'Notes': t.note || ''
+          });
+        });
+      });
+
+      const logRows = [];
+      state.plants.forEach(p => {
+        (p.logs || []).forEach(l => {
+          logRows.push({
+            'Log ID': l.id,
+            'Plant ID': p.id,
+            'Date': l.date || '',
+            'Type': l.taskType || l.kind || 'observation',
+            'Tags': (l.tags || []).join(', '),
+            'Remarks': l.text || '',
+            'Photo': ''
+          });
+        });
+      });
+
+      const seedRows = (state.seeds || []).map(s => ({
+        'Seed ID': s.id,
+        'Seed Name': s.name,
+        'Species': s.species || '',
+        'Category': s.category,
+        'Sown Date': s.sownDate || '',
+        'Expected Germ Days': s.expectedGermDays || 10,
+        'Stage': s.stage || 'Sown',
+        'Location': s.location || '',
+        'Notes': s.notes || ''
+      }));
+
+      const vacationRows = (state.vacations || []).map(v => ({
+        'Vacation ID': v.id,
+        'Label': v.label || 'Vacation',
+        'Start Date': v.start || '',
+        'End Date': v.end || ''
+      }));
+
+      const makeSheet = (rows, headers) =>
+        rows.length > 0
+          ? XLSX.utils.json_to_sheet(rows, { header: headers })
+          : XLSX.utils.aoa_to_sheet([headers]);
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(plantRows, ['Plant ID', 'Plant Name', 'Species', 'Category', 'Size', 'Location', 'Status', 'Photo', 'Date Added']),
+        'Plants'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(taskRows, ['Task ID', 'Plant ID', 'Task Type', 'Interval (Days)', 'Last Completed', 'Next Due Date', 'Paused', 'Notes']),
+        'Care Tasks'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(logRows, ['Log ID', 'Plant ID', 'Date', 'Type', 'Tags', 'Remarks', 'Photo']),
+        'Logs'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(seedRows, ['Seed ID', 'Seed Name', 'Species', 'Category', 'Sown Date', 'Expected Germ Days', 'Stage', 'Location', 'Notes']),
+        'Seeds'
+      );
+      XLSX.utils.book_append_sheet(
+        wb,
+        makeSheet(vacationRows, ['Vacation ID', 'Label', 'Start Date', 'End Date']),
+        'Vacations'
+      );
+
+      XLSX.writeFile(wb, `plantcare-appsheet-${todayISO()}.xlsx`);
+      showToast('AppSheet-ready Excel (.xlsx) exported!');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.plants || !Array.isArray(parsed.plants)) throw new Error('Invalid format');
+          state = parsed;
+          alignFertilizingSchedule();
+          saveState();
+          showToast('Backup imported successfully!');
+          render();
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetSampleData() {
+      state = getSeedData();
+      state.vacations = [];
+      state.seeds = [];
+      pendingSuggestions = [];
+      alignFertilizingSchedule();
+      saveState();
+      showToast('Sample data restored!', 'info');
+      render();
+    }
+
+    function clearAllData() {
+      state = { settings: { clubWindowDays: 7, showArchived: false }, plants: [], vacations: [], seeds: [] };
+      pendingSuggestions = [];
+      saveState();
+      showToast('All plants cleared.', 'info');
+      render();
+    }
+
+    function renderSettingsView() {
+      const w = state.settings.clubWindowDays || 7;
+      return `
+        <div class="mb-6">
+          <h2 class="font-display font-bold text-2xl md:text-3xl text-forest">Settings & Data</h2>
+          <p class="text-xs text-sage-muted mt-0.5">All data is stored locally in your browser (localStorage)</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
+            <h3 class="font-semibold text-base text-gray-900">Fertilization Batching</h3>
+            <p class="text-xs text-sage-muted mt-1">Automatically cluster active Fertilizing tasks that fall within this window onto the same anchor date.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <label class="text-xs font-semibold text-gray-700">Clubbing Window (± days):</label>
+              <input type="number" min="1" max="21" value="${w}" onchange="updateClubWindow(this.value)" class="w-20 px-3 py-2 rounded-xl border border-sage-border text-xs" />
+              <button onclick="runManualAlignFertilizing()" class="px-4 py-2 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-90 shadow-sm transition">Align Fertilizing Dates Now</button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
+            <h3 class="font-semibold text-base text-gray-900">Sync, Backup & Export</h3>
+            <p class="text-xs text-sage-muted mt-1">Export a JSON backup to move your data between your computer and phone, or export your full collection as a Microsoft Excel (.xlsx) workbook.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark shadow-sm transition">Export Backup (JSON)</button>
+              <label class="px-4 py-2.5 rounded-xl bg-white border border-sage-border text-gray-700 text-xs font-semibold hover:bg-sage-soft cursor-pointer transition">
+                Import Backup (JSON)
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+              </label>
+              <button onclick="exportExcel()" class="px-4 py-2.5 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-90 shadow-sm transition">Export Excel (.xlsx)</button>
+            </div>
+          </div>
+
+          <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
+            <h3 class="font-semibold text-base text-gray-900">Sample Data & Reset</h3>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="resetSampleData()" class="px-4 py-2.5 rounded-xl bg-sage-soft text-forest text-xs font-semibold hover:bg-sage-border">Reset to Sample Plants</button>
+              <button onclick="clearAllData()" class="px-4 py-2.5 rounded-xl bg-red-50 text-red-600 border border-red-200 text-xs font-semibold hover:bg-red-100">Clear All Plants</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 10. MODALS (Add Plant, Complete Task, Observation, History)
+    // =========================================================
+    function openPhotoAnalyzeModal(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">Analyze Plant Photo</h3>
+            <p class="text-xs text-sage-muted">${escapeHtml(plant.name)} • Snap or upload a clear photo</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <div class="p-5 space-y-4 overflow-y-auto">
+          <label class="block w-full border-2 border-dashed border-sage-border hover:border-forest rounded-2xl p-6 text-center cursor-pointer bg-sage-bg/50 transition">
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoSelected(event, '${plant.id}')" />
+            <div class="text-3xl mb-2">📷</div>
+            <div class="text-sm font-semibold text-forest">Take Photo or Choose Image</div>
+            <div class="text-xs text-sage-muted mt-1">Focus on affected leaves, stems, soil crust, or new growth</div>
+          </label>
+
+          <div id="photo-preview-wrap" class="hidden space-y-3">
+            <img id="photo-preview-img" class="w-full max-h-56 object-cover rounded-xl border border-sage-border" alt="Plant preview" />
+            <div id="photo-analyze-status" class="hidden flex items-center justify-center gap-2 py-3 text-sm font-medium text-batch">
+              <svg class="animate-spin h-4 w-4 text-batch" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+              </svg>
+              Analyzing plant health...
+            </div>
+            <div id="photo-analyze-result" class="hidden bg-sage-bg border border-sage-border rounded-xl p-4 space-y-2 text-xs"></div>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-sage-border text-sm font-semibold text-gray-700">Close</button>
+            <button type="button" id="photo-run-btn" disabled onclick="runPhotoAnalysis('${plant.id}')" class="px-5 py-2 rounded-xl bg-batch text-white text-sm font-semibold disabled:opacity-40 transition">Analyze Photo</button>
+          </div>
+        </div>
+      `);
+    }
+
+    let currentAnalysisBase64 = null;
+    let currentAnalysisMime = 'image/jpeg';
+
+    function handlePhotoSelected(event, plantId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      currentAnalysisMime = file.type || 'image/jpeg';
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        currentAnalysisBase64 = dataUrl.split(',')[1];
+        const previewWrap = document.getElementById('photo-preview-wrap');
+        const previewImg = document.getElementById('photo-preview-img');
+        const runBtn = document.getElementById('photo-run-btn');
+        const resultEl = document.getElementById('photo-analyze-result');
+        if (previewWrap && previewImg && runBtn) {
+          previewImg.src = dataUrl;
+          previewWrap.classList.remove('hidden');
+          if (resultEl) resultEl.classList.add('hidden');
+          runBtn.disabled = false;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runPhotoAnalysis(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant || !currentAnalysisBase64) return;
+
+      const statusEl = document.getElementById('photo-analyze-status');
+      const resultEl = document.getElementById('photo-analyze-result');
+      const runBtn = document.getElementById('photo-run-btn');
+
+      if (statusEl) statusEl.classList.remove('hidden');
+      if (resultEl) resultEl.classList.add('hidden');
+      if (runBtn) runBtn.disabled = true;
+
+      const prompt = `You are a plant care expert helping a gardener on a west-facing sea-facing balcony in Mumbai (high humidity, alkaline tap water, sea-spray salt risk).
+Inspect this photo of "${plant.name}" (${plant.species || plant.category}, size: ${plant.size}, location: ${plant.location}).
+
+Respond with valid JSON ONLY using this structure:
+{
+  "summary": "2-3 sentence visual diagnosis of what you see in the photo.",
+  "matchedTags": ["Choose 0 to 3 exact matches from this list only: ${OBSERVATION_TAGS.join(' | ')}"],
+  "recommendation": "Short actionable care tip."
+}`;
+
+      const payload = {
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: prompt },
+            { inlineData: { mimeType: currentAnalysisMime, data: currentAnalysisBase64 } }
+          ]
+        }],
+        generationConfig: {
+          responseMimeType: 'application/json'
+        }
+      };
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      let data = null;
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          data = JSON.parse(text);
+          break;
+        } catch (err) {
+          if (attempt === delays.length) {
+            if (statusEl) statusEl.classList.add('hidden');
+            if (runBtn) runBtn.disabled = false;
+            showToast('Could not analyze photo right now. Please try again.', 'error');
+            return;
+          }
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+
+      if (statusEl) statusEl.classList.add('hidden');
+      const tags = (data.matchedTags || []).filter(t => OBSERVATION_TAGS.includes(t));
+      const summaryText = data.summary || 'Photo analyzed.';
+      const recText = data.recommendation || '';
+
+      plant.logs.unshift({
+        id: uid('log'),
+        date: todayISO(),
+        kind: 'observation',
+        text: `[Photo Scan] ${summaryText}${recText ? ' Tip: ' + recText : ''}`,
+        tags
+      });
+      analyzeRemarksForSuggestions(plant, tags, `${summaryText} ${recText}`);
+      saveState();
+
+      if (resultEl) {
+        resultEl.innerHTML = `
+          <div class="font-semibold text-forest text-sm">Diagnosis Saved to Log</div>
+          <p class="text-gray-800">${escapeHtml(summaryText)}</p>
+          ${recText ? `<p class="text-gray-700"><span class="font-semibold">Tip:</span> ${escapeHtml(recText)}</p>` : ''}
+          ${tags.length > 0 ? `<div class="flex flex-wrap gap-1 pt-1">${tags.map(t => `<span class="px-2 py-0.5 rounded bg-white border border-sage-border text-forest font-medium">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          <p class="text-[11px] text-batch font-medium pt-1">Check Today / Queue for any suggested timetable updates.</p>
+        `;
+        resultEl.classList.remove('hidden');
+      }
+      showToast('Photo analyzed & logged!', 'info');
+      render();
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-root').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').classList.add('hidden');
+    }
+
+    document.getElementById('modal-root').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-root') closeModal();
+    });
+
+    function openAddPlantModal() {
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl text-forest">Add New Plant</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form id="add-plant-form" onsubmit="submitAddPlant(event)" class="p-5 space-y-4 overflow-y-auto">
+          <div class="bg-batch-tint/60 border border-batch-border rounded-2xl p-3.5">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-white border border-batch-border flex items-center justify-center text-lg shrink-0">📷</div>
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-batch">Identify from Photo (Optional)</div>
+                  <div class="text-[11px] text-gray-600 truncate">Auto-fill name, species, category & size</div>
+                </div>
+              </div>
+              <span class="px-3 py-1.5 rounded-lg bg-batch text-white text-[11px] font-semibold shrink-0 hover:opacity-95 transition">Choose Photo</span>
+              <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleNewPlantPhoto(event)" />
+            </label>
+            <div id="new-plant-photo-status" class="hidden mt-2.5 flex items-center gap-2 text-xs font-medium text-batch">
+              <svg class="animate-spin h-3.5 w-3.5 text-batch" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path>
+              </svg>
+              Identifying plant from photo...
+            </div>
+            <img id="new-plant-photo-preview" class="hidden mt-2.5 w-full max-h-36 object-cover rounded-xl border border-batch-border" alt="New plant preview" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Plant Name / Nickname *</label>
+            <input id="new-plant-name" name="name" required placeholder="e.g., Balcony Lemon Tree" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
+            <input id="new-plant-species" name="species" list="add-plant-species-options" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('add-plant-species-options')}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
+              <select id="new-plant-category" name="category" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Rough Size</label>
+              <select id="new-plant-size" name="size" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${SIZES.map(s => `<option value="${s}" ${s === 'Medium' ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Location</label>
+            <select name="location" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+              ${LOCATIONS.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm">Save Plant</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function handleNewPlantPhoto(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const mimeType = file.type || 'image/jpeg';
+
+      const statusEl = document.getElementById('new-plant-photo-status');
+      const previewEl = document.getElementById('new-plant-photo-preview');
+      if (statusEl) statusEl.classList.remove('hidden');
+
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const dataUrl = e.target.result;
+        const base64 = dataUrl.split(',')[1];
+        if (previewEl) {
+          previewEl.src = dataUrl;
+          previewEl.classList.remove('hidden');
+        }
+
+        const prompt = `Identify this houseplant from the photo. Respond with valid JSON ONLY using this exact structure:
+{
+  "name": "Common name of the plant",
+  "species": "Scientific/botanical name (if identifiable, else empty string)",
+  "category": "Pick exactly one from: ${CATEGORIES.join(', ')}",
+  "size": "Estimate rough pot/plant size, pick exactly one from: ${SIZES.join(', ')}"
+}`;
+
+        const payload = {
+          contents: [{
+            role: 'user',
+            parts: [
+              { text: prompt },
+              { inlineData: { mimeType, data: base64 } }
+            ]
+          }],
+          generationConfig: { responseMimeType: 'application/json' }
+        };
+
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await response.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Empty response');
+          const data = JSON.parse(text);
+
+          const nameInput = document.getElementById('new-plant-name');
+          const speciesInput = document.getElementById('new-plant-species');
+          const catSelect = document.getElementById('new-plant-category');
+          const sizeSelect = document.getElementById('new-plant-size');
+
+          if (nameInput && data.name) nameInput.value = data.name;
+          if (speciesInput && data.species) speciesInput.value = data.species;
+          if (catSelect && CATEGORIES.includes(data.category)) catSelect.value = data.category;
+          if (sizeSelect && SIZES.includes(data.size)) sizeSelect.value = data.size;
+
+          showToast(`Identified: ${data.name || 'Plant'}! Review and save.`, 'info');
+        } catch (err) {
+          console.error('Plant ID error:', err);
+          showToast('Could not identify plant from photo. You can fill it in manually.', 'error');
+        } finally {
+          if (statusEl) statusEl.classList.add('hidden');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitAddPlant(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const category = fd.get('category');
+      const size = fd.get('size');
+      const newPlant = {
+        id: uid('p'),
+        name: fd.get('name').trim(),
+        species: fd.get('species').trim(),
+        category,
+        size,
+        location: fd.get('location').trim(),
+        dateAdded: todayISO(),
+        archived: false,
+        tasks: createDefaultTasks(category, size, 0),
+        logs: [{ id: uid('log'), date: todayISO(), kind: 'system', text: `Added to collection (${size} ${category}).`, tags: [] }]
+      };
+      state.plants.unshift(newPlant);
+      saveState();
+      closeModal();
+      showToast(`Added ${newPlant.name}!`);
+      render();
+    }
+
+    function openEditPlantModal(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      const locationOptions = LOCATIONS.includes(plant.location)
+        ? LOCATIONS
+        : (plant.location ? [plant.location, ...LOCATIONS] : LOCATIONS);
+
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <h3 class="font-display font-bold text-xl text-forest">Edit Plant Details</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitEditPlant(event, '${plant.id}')" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Plant Name / Nickname *</label>
+            <input name="name" required value="${escapeHtml(plant.name)}" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
+            <input name="species" list="edit-plant-species-options" value="${escapeHtml(plant.species || '')}" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('edit-plant-species-options')}
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Category</label>
+              <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${CATEGORIES.map(c => `<option value="${c}" ${c === plant.category ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">Rough Size</label>
+              <select name="size" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+                ${SIZES.map(s => `<option value="${s}" ${s === plant.size ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Location</label>
+            <select name="location" class="w-full px-3 py-2.5 rounded-xl border border-sage-border bg-white text-sm">
+              ${locationOptions.map(loc => `<option value="${escapeHtml(loc)}" ${loc === plant.location ? 'selected' : ''}>${escapeHtml(loc)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pt-2 flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold text-gray-700">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold shadow-sm">Save Changes</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitEditPlant(e, plantId) {
+      e.preventDefault();
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      const fd = new FormData(e.target);
+
+      plant.name = fd.get('name').trim();
+      plant.species = fd.get('species').trim();
+      plant.category = fd.get('category');
+      plant.size = fd.get('size');
+      plant.location = fd.get('location').trim();
+
+      plant.logs.unshift({
+        id: uid('log'),
+        date: todayISO(),
+        kind: 'system',
+        text: `Updated plant details (${plant.size} ${plant.category}, ${plant.location}).`,
+        tags: []
+      });
+
+      saveState();
+      closeModal();
+      showToast(`Updated ${plant.name}!`);
+      render();
+    }
+
+    function openCompleteTaskModal(plantId, taskId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      const task = plant?.tasks.find(t => t.id === taskId);
+      if (!plant || !task) return;
+
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">Complete ${escapeHtml(task.type)}</h3>
+            <p class="text-xs text-sage-muted">${escapeHtml(plant.name)} • Next due resets to ${task.base_interval_days}d from today</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitCompleteTask(event, '${plantId}', '${taskId}')" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-2">Quick observation tags (optional)</label>
+            <div class="flex flex-wrap gap-1.5" id="obs-tags-wrap">
+              ${OBSERVATION_TAGS.map(tag => `
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="tags" value="${escapeHtml(tag)}" class="peer sr-only" />
+                  <span class="inline-block px-2.5 py-1.5 rounded-xl border border-sage-border text-xs font-medium text-gray-700 peer-checked:bg-forest peer-checked:text-white peer-checked:border-forest transition">${escapeHtml(tag)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Remarks (optional)</label>
+            <textarea name="remark" rows="2" placeholder="How is the plant looking?" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold">Mark Done</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitCompleteTask(e, plantId, taskId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const tags = fd.getAll('tags');
+      const remark = (fd.get('remark') || '').trim();
+      const plant = state.plants.find(p => p.id === plantId);
+      const task = plant?.tasks.find(t => t.id === taskId);
+      if (!plant || !task) return;
+
+      const today = todayISO();
+      task.last_completed_date = today;
+      task.next_due_date = addDaysISO(today, task.base_interval_days);
+
+      plant.logs.unshift({
+        id: uid('log'),
+        date: today,
+        kind: 'task',
+        taskType: task.type,
+        text: remark || `Completed ${task.type}.`,
+        tags
+      });
+
+      if (tags.length > 0 || remark) {
+        analyzeRemarksForSuggestions(plant, tags, remark);
+      }
+
+      saveState();
+      closeModal();
+      showToast(`${task.type} marked done!`);
+      currentTab = 'queue';
+      updateNavUI();
+      render();
+    }
+
+    function openObservationModal(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">Log Observation</h3>
+            <p class="text-xs text-sage-muted">${escapeHtml(plant.name)} • Anytime update</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <form onsubmit="submitObservation(event, '${plantId}')" class="p-5 space-y-4 overflow-y-auto">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-2">What did you notice?</label>
+            <div class="flex flex-wrap gap-1.5">
+              ${OBSERVATION_TAGS.map(tag => `
+                <label class="cursor-pointer">
+                  <input type="checkbox" name="tags" value="${escapeHtml(tag)}" class="peer sr-only" />
+                  <span class="inline-block px-2.5 py-1.5 rounded-xl border border-sage-border text-xs font-medium text-gray-700 peer-checked:bg-forest peer-checked:text-white peer-checked:border-forest transition">${escapeHtml(tag)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">Notes / details</label>
+            <textarea name="remark" rows="3" placeholder="e.g., Noticed 2 new unfurling leaves today..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-sage-border text-sm font-semibold">Cancel</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-semibold">Save Observation</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function submitObservation(e, plantId) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const tags = fd.getAll('tags');
+      const remark = (fd.get('remark') || '').trim();
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+
+      if (tags.length === 0 && !remark) {
+        showToast('Please pick a tag or write a note.', 'error');
+        return;
+      }
+
+      plant.logs.unshift({
+        id: uid('log'),
+        date: todayISO(),
+        kind: 'observation',
+        text: remark || tags.join(', '),
+        tags
+      });
+
+      analyzeRemarksForSuggestions(plant, tags, remark);
+      saveState();
+      closeModal();
+      showToast('Observation logged! Check Queue for any schedule tips.', 'info');
+      render();
+    }
+
+    function openHistoryModal(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      openModal(`
+        <div class="p-5 border-b border-sage-border flex items-center justify-between">
+          <div>
+            <h3 class="font-display font-bold text-lg text-forest">${escapeHtml(plant.name)}</h3>
+            <p class="text-xs text-sage-muted">Care & Observation History (${plant.logs.length})</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-sage-soft text-lg">×</button>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-3">
+          ${plant.logs.length === 0
+            ? '<p class="text-xs text-sage-muted">No logs recorded yet.</p>'
+            : plant.logs.map(l => `
+              <div class="p-3 rounded-xl bg-sage-bg border border-sage-border">
+                <div class="flex items-center justify-between text-[11px] text-sage-muted mb-1">
+                  <span class="font-semibold uppercase">${escapeHtml(l.taskType || l.kind)}</span>
+                  <span>${formatDateShort(l.date)}</span>
+                </div>
+                <p class="text-xs text-gray-800">${escapeHtml(l.text)}</p>
+                ${l.tags && l.tags.length > 0 ? `<div class="flex flex-wrap gap-1 mt-2">${l.tags.map(t => `<span class="text-[10px] px-2 py-0.5 rounded bg-white border border-sage-border text-forest">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+              </div>
+            `).join('')
+          }
+        </div>
+      `);
+    }
+
+    function archivePlant(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      plant.archived = true;
+      saveState();
+      showToast(`${plant.name} archived.`);
+      render();
+    }
+
+    function restorePlant(plantId) {
+      const plant = state.plants.find(p => p.id === plantId);
+      if (!plant) return;
+      plant.archived = false;
+      saveState();
+      showToast(`${plant.name} restored!`);
+      render();
+    }
+
+    function deletePlantPermanently(plantId) {
+      state.plants = state.plants.filter(p => p.id !== plantId);
+      saveState();
+      showToast('Plant permanently deleted.', 'info');
+      render();
+    }
+
+    // Boot App
     alignFertilizingSchedule();
+    updateNavUI();
+    render();
   </script>
 </body>
 </html>
