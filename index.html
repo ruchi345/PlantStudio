@@ -296,6 +296,22 @@
       return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
+    function getUniqueSpecies() {
+      const set = new Set();
+      (state.plants || []).forEach(p => {
+        if (p.species && p.species.trim()) set.add(p.species.trim());
+      });
+      (state.seeds || []).forEach(s => {
+        if (s.species && s.species.trim()) set.add(s.species.trim());
+      });
+      return Array.from(set).sort((a, b) => a.localeCompare(b));
+    }
+
+    function renderSpeciesDatalist(id = 'species-options') {
+      const options = getUniqueSpecies();
+      return `<datalist id="${id}">${options.map(sp => `<option value="${escapeHtml(sp)}"></option>`).join('')}</datalist>`;
+    }
+
     function escapeHtml(str) {
       return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
@@ -330,10 +346,35 @@
       return { repotMonths: 14, fertNote: 'Half-strength balanced feed.' };
     }
 
+    function snapToNearestFertDate(defaultDateStr) {
+      if (typeof state === 'undefined' || !state) return defaultDateStr;
+      const windowDays = Number(state?.settings?.clubWindowDays) || 7;
+      const existing = [];
+      (state?.plants || []).filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (t.type === 'Fertilizing' && !t.paused && t.next_due_date) {
+            existing.push(t.next_due_date);
+          }
+        });
+      });
+      if (!existing.length) return defaultDateStr;
+      let bestDate = defaultDateStr;
+      let bestDiff = windowDays + 1;
+      existing.forEach(d => {
+        const diff = Math.abs(diffDays(d, defaultDateStr));
+        if (diff <= windowDays && diff < bestDiff) {
+          bestDiff = diff;
+          bestDate = d;
+        }
+      });
+      return bestDate;
+    }
+
     function createDefaultTasks(category, size, offsetDays = 0) {
       const today = todayISO();
       const sizeInfo = getSizeNotes(size);
       const repotDays = sizeInfo.repotMonths * 30;
+      const fertDate = (defaultDays) => snapToNearestFertDate(addDaysISO(today, defaultDays + offsetDays));
       if (category === 'Succulent') {
         return [
           { id: uid('task'), type: 'Fertilizing', base_interval_days: 365, last_completed_date: null, next_due_date: addDaysISO(today, 240 + offsetDays), paused: false, note: 'Vermicompost once/year in September refresh ONLY.' },
@@ -343,7 +384,7 @@
       }
       if (category === 'Fruiting') {
         return [
-          { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: addDaysISO(today, 2 + offsetDays), paused: false, note: sizeInfo.fertNote + ' Vermicompost top-dress.' },
+          { id: uid('task'), type: 'Fertilizing', base_interval_days: 28, last_completed_date: null, next_due_date: fertDate(2), paused: false, note: sizeInfo.fertNote + ' Vermicompost top-dress.' },
           { id: uid('task'), type: 'Epsom Salt (Magnesium)', base_interval_days: 60, last_completed_date: null, next_due_date: addDaysISO(today, 10 + offsetDays), paused: false, note: '1 tsp/L poured at pot edge.' },
           { id: uid('task'), type: 'Soil Flush', base_interval_days: 15, last_completed_date: null, next_due_date: addDaysISO(today, 3 + offsetDays), paused: false, note: 'Flush ×2/month to clear sea-spray salt.' },
           { id: uid('task'), type: 'Chelated Micronutrients', base_interval_days: 180, last_completed_date: null, next_due_date: addDaysISO(today, 60 + offsetDays), paused: false, note: 'Oct & Mar: DTPA/EDDHA iron drench.' }
@@ -351,13 +392,13 @@
       }
       if (category === 'Flowering') {
         return [
-          { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: addDaysISO(today, 7 + offsetDays), paused: false, note: 'Vermicompost; pause once buds appear.' },
+          { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: fertDate(7), paused: false, note: 'Vermicompost; pause once buds appear.' },
           { id: uid('task'), type: 'Pruning/Deadheading', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 14 + offsetDays), paused: false, note: 'Deadhead spent blooms to encourage buds.' },
           { id: uid('task'), type: 'Soil Flush', base_interval_days: 30, last_completed_date: null, next_due_date: addDaysISO(today, 12 + offsetDays), paused: false, note: 'Monthly flush.' }
         ];
       }
       return [
-        { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: addDaysISO(today, 5 + offsetDays), paused: false, note: 'Vermicompost every 6–8 weeks.' },
+        { id: uid('task'), type: 'Fertilizing', base_interval_days: 45, last_completed_date: null, next_due_date: fertDate(5), paused: false, note: 'Vermicompost every 6–8 weeks.' },
         { id: uid('task'), type: 'Leaf Cleaning/Dusting', base_interval_days: 21, last_completed_date: null, next_due_date: addDaysISO(today, 8 + offsetDays), paused: false, note: 'Wipe leaves with damp cloth.' },
         { id: uid('task'), type: 'Rotating Pot', base_interval_days: 14, last_completed_date: null, next_due_date: addDaysISO(today, 6 + offsetDays), paused: false, note: 'Turn 90° for even growth.' },
         { id: uid('task'), type: 'Repotting Check', base_interval_days: repotDays, last_completed_date: null, next_due_date: addDaysISO(today, repotDays), paused: false, note: 'Check drainage hole for circling roots.' }
@@ -537,6 +578,54 @@
             logs: []
           },
           {
+            id: 'p_calathea',
+            name: 'Calathea',
+            species: 'Calathea spp.',
+            category: 'Leafy',
+            size: 'Medium',
+            location: 'Living room (Indoors, large window)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_spinach',
+            name: 'Spinach',
+            species: 'Spinacia oleracea',
+            category: 'Leafy',
+            size: 'Small',
+            location: 'East Terrace (Up to 2 hrs morning sun)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Small', 0),
+            logs: []
+          },
+          {
+            id: 'p_curry',
+            name: 'Curry Leaf',
+            species: 'Murraya koenigii',
+            category: 'Herb',
+            size: 'Medium',
+            location: 'Living room balcony (West, sea-facing 6th floor)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Herb', 'Medium', 0),
+            logs: []
+          },
+          {
+            id: 'p_pothos',
+            name: 'Pothos',
+            species: 'Epipremnum aureum',
+            category: 'Leafy',
+            size: 'Medium',
+            location: 'Living room (Indoors, large window)',
+            dateAdded: today,
+            archived: false,
+            tasks: createDefaultTasks('Leafy', 'Medium', 0),
+            logs: []
+          },
+          {
             id: 'p_bougainvillea',
             name: 'Bougainvillea',
             species: 'Bougainvillea spectabilis',
@@ -576,7 +665,8 @@
     // =========================================================
     // 2. STATE MANAGEMENT (localStorage)
     // =========================================================
-    let state = loadState();
+    let state = null;
+    state = loadState();
     let currentTab = 'queue';
     let calendarMonthOffset = 0;
     let selectedCalendarDate = todayISO();
@@ -678,22 +768,38 @@
     function getFertilizationBatch() {
       const today = todayISO();
       const windowDays = Number(state.settings.clubWindowDays) || 7;
-      const fertTasks = [];
+      const allFert = [];
 
       state.plants.filter(p => !p.archived).forEach(p => {
-        p.tasks.forEach(t => {
-          if (t.type === 'Fertilizing' && !t.paused) {
-            const daysAway = diffDays(t.next_due_date, today);
-            if (daysAway <= windowDays) {
-              fertTasks.push({ plant: p, task: t, daysAway });
-            }
+        (p.tasks || []).forEach(t => {
+          if (t.type === 'Fertilizing' && !t.paused && t.next_due_date) {
+            allFert.push({ plant: p, task: t, daysAway: diffDays(t.next_due_date, today) });
           }
         });
       });
 
-      if (fertTasks.length < 2) return null;
+      if (allFert.length < 2) return null;
+      allFert.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
 
-      fertTasks.sort((a, b) => a.task.next_due_date.localeCompare(b.task.next_due_date));
+      // Pairwise cluster: find the earliest group of 2+ tasks within windowDays of each other
+      const clusters = [];
+      let currentCluster = [allFert[0]];
+      for (let i = 1; i < allFert.length; i++) {
+        const prev = currentCluster[currentCluster.length - 1];
+        const curr = allFert[i];
+        const gap = Math.abs(diffDays(curr.task.next_due_date, prev.task.next_due_date));
+        if (gap <= windowDays) {
+          currentCluster.push(curr);
+        } else {
+          if (currentCluster.length >= 2) clusters.push(currentCluster);
+          currentCluster = [curr];
+        }
+      }
+      if (currentCluster.length >= 2) clusters.push(currentCluster);
+
+      if (!clusters.length) return null;
+
+      const fertTasks = clusters[0];
       const uniqueDates = new Set(fertTasks.map(i => i.task.next_due_date));
       const earliestDate = fertTasks[0].task.next_due_date;
       const targetDate = earliestDate < today ? today : earliestDate;
@@ -1050,6 +1156,43 @@
     // =========================================================
     // 6. VIEW: TODAY / CARE QUEUE
     // =========================================================
+    function markCategoryDone(type, taskIdsJson) {
+      let taskIds = [];
+      try {
+        taskIds = JSON.parse(decodeURIComponent(taskIdsJson));
+      } catch (e) {
+        console.error('Failed to parse task IDs:', e);
+        return;
+      }
+      if (!taskIds.length) return;
+      const today = todayISO();
+      let count = 0;
+
+      state.plants.filter(p => !p.archived).forEach(p => {
+        (p.tasks || []).forEach(t => {
+          if (taskIds.includes(t.id)) {
+            t.last_completed_date = today;
+            t.next_due_date = addDaysISO(today, t.base_interval_days);
+            p.logs.unshift({
+              id: uid('log'),
+              date: today,
+              kind: 'task',
+              taskType: t.type,
+              text: `Completed via "Done All!" (${t.type}).`,
+              tags: []
+            });
+            count++;
+          }
+        });
+      });
+
+      if (count > 0) {
+        saveState();
+        showToast(`Marked ${count} ${type} task${count === 1 ? '' : 's'} done!`);
+        render();
+      }
+    }
+
     function renderCategorizedTasks(items) {
       if (!items.length) return '';
       const groups = {};
@@ -1061,14 +1204,19 @@
 
       return Object.entries(groups).map(([type, list]) => {
         const icon = TASK_ICONS[type] || '📋';
+        const encodedIds = encodeURIComponent(JSON.stringify(list.map(i => i.task.id)));
+        const safeType = escapeHtml(type).replace(/'/g, "\\'");
         return `
           <div class="bg-white border border-sage-border rounded-2xl overflow-hidden shadow-sm">
-            <div class="px-4 py-2.5 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between">
-              <div class="flex items-center gap-2 text-xs font-bold text-forest uppercase tracking-wider">
+            <div class="px-4 py-2.5 bg-sage-soft/70 border-b border-sage-border flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs font-bold text-forest uppercase tracking-wider min-w-0">
                 <span>${icon}</span>
-                <span>${escapeHtml(type)}</span>
+                <span class="truncate">${escapeHtml(type)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-forest border border-sage-border">${list.length}</span>
               </div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-forest border border-sage-border">${list.length}</span>
+              <button onclick="markCategoryDone('${safeType}', '${encodedIds}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-forest text-white text-[11px] font-semibold hover:bg-forest-dark transition">
+                Done All
+              </button>
             </div>
             <div class="divide-y divide-sage-border">
               ${list.map(({ plant, task, daysAway }) => {
@@ -1553,7 +1701,8 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
-            <input name="species" placeholder="e.g., Solanum lycopersicum" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            <input name="species" list="seed-species-options" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('seed-species-options')}
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -2309,7 +2458,8 @@ Respond with valid JSON ONLY using this structure:
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
-            <input id="new-plant-species" name="species" placeholder="e.g., Citrus limon" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            <input id="new-plant-species" name="species" list="add-plant-species-options" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('add-plant-species-options')}
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -2455,7 +2605,8 @@ Respond with valid JSON ONLY using this structure:
           </div>
           <div>
             <label class="block text-xs font-semibold text-gray-700 mb-1">Species (optional)</label>
-            <input name="species" value="${escapeHtml(plant.species || '')}" class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            <input name="species" list="edit-plant-species-options" value="${escapeHtml(plant.species || '')}" placeholder="Select or type species..." class="w-full px-3.5 py-2.5 rounded-xl border border-sage-border focus:outline-none focus:ring-2 focus:ring-forest text-sm" />
+            ${renderSpeciesDatalist('edit-plant-species-options')}
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
