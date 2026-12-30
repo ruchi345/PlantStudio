@@ -1435,6 +1435,30 @@
             : `<div class="bg-white border border-sage-border rounded-2xl p-6 text-center text-xs text-sage-muted">No care tasks scheduled for ${formatDateShort(selectedCalendarDate)}.</div>`
           }
         </div>
+
+        <div class="mt-6 bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
+          <h3 class="font-semibold text-base text-gray-900">Vacation Days (Watering Only)</h3>
+          <p class="text-xs text-sage-muted mt-1">During vacation days, plants will only be watered. Adding a vacation automatically shifts any scheduled care tasks to the day after you return.</p>
+          <form onsubmit="addVacation(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+            <input type="text" name="label" placeholder="Label (e.g., Goa Trip)" class="px-3 py-2 rounded-xl border border-sage-border text-xs focus:outline-none focus:ring-2 focus:ring-forest" />
+            <input type="date" name="start" required value="${todayISO()}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
+            <input type="date" name="end" required value="${addDaysISO(todayISO(), 4)}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
+            <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shadow-sm">+ Add Vacation</button>
+          </form>
+          ${(state.vacations || []).length > 0 ? `
+            <div class="mt-4 space-y-2">
+              ${(state.vacations || []).sort((a, b) => a.start.localeCompare(b.start)).map(v => `
+                <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs">
+                  <div>
+                    <span class="font-semibold text-amber-900">🏖️ ${escapeHtml(v.label)}</span>
+                    <span class="text-amber-800 ml-1.5">${formatDateShort(v.start)} – ${formatDateShort(v.end)}</span>
+                  </div>
+                  <button onclick="removeVacation('${v.id}')" class="text-amber-900 hover:text-red-600 font-semibold px-2 py-0.5 rounded">Remove</button>
+                </div>
+              `).join('')}
+            </div>
+          ` : `<p class="mt-3 text-[11px] text-sage-muted">No vacation periods added yet.</p>`}
+        </div>
       `;
     }
 
@@ -2201,39 +2225,16 @@
 
         <div class="space-y-4">
           <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
-            <h3 class="font-semibold text-base text-gray-900">Smart Fertilization Clubbing Window</h3>
-            <p class="text-xs text-sage-muted mt-1">Automatically suggest batching plants whose fertilizing due dates fall within this window.</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              ${[3, 5, 7, 10].map(val => `
-                <button onclick="updateClubWindow(${val})" class="px-4 py-2 rounded-xl text-sm font-semibold border transition ${w === val ? 'bg-batch text-white border-batch' : 'bg-white border-sage-border text-gray-700 hover:bg-sage-soft'}">
-                  ±${val} days
-                </button>
-              `).join('')}
+            <h3 class="font-semibold text-base text-gray-900">Sync, Backup & Export</h3>
+            <p class="text-xs text-sage-muted mt-1">Export a JSON backup to move your data between your computer and phone, or export your full collection as a Microsoft Excel (.xlsx) workbook.</p>
+            <div class="mt-4 flex flex-wrap gap-3">
+              <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forest-dark shadow-sm transition">Export Backup (JSON)</button>
+              <label class="px-4 py-2.5 rounded-xl bg-white border border-sage-border text-gray-700 text-xs font-semibold hover:bg-sage-soft cursor-pointer transition">
+                Import Backup (JSON)
+                <input type="file" accept=".json,application/json" class="hidden" onchange="importJSON(event)" />
+              </label>
+              <button onclick="exportExcel()" class="px-4 py-2.5 rounded-xl bg-batch text-white text-xs font-semibold hover:opacity-90 shadow-sm transition">Export Excel (.xlsx)</button>
             </div>
-          </div>
-
-          <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
-            <h3 class="font-semibold text-base text-gray-900">Vacation Days (Watering Only)</h3>
-            <p class="text-xs text-sage-muted mt-1">During vacation days, plants will only be watered. Adding a vacation automatically shifts any scheduled care tasks to the day after you return.</p>
-            <form onsubmit="addVacation(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-              <input type="text" name="label" placeholder="Label (e.g., Goa Trip)" class="px-3 py-2 rounded-xl border border-sage-border text-xs focus:outline-none focus:ring-2 focus:ring-forest" />
-              <input type="date" name="start" required value="${todayISO()}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
-              <input type="date" name="end" required value="${addDaysISO(todayISO(), 4)}" class="px-3 py-2 rounded-xl border border-sage-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-forest" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition shadow-sm">+ Add Vacation</button>
-            </form>
-            ${(state.vacations || []).length > 0 ? `
-              <div class="mt-4 space-y-2">
-                ${(state.vacations || []).sort((a, b) => a.start.localeCompare(b.start)).map(v => `
-                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs">
-                    <div>
-                      <span class="font-semibold text-amber-900">🏖️ ${escapeHtml(v.label)}</span>
-                      <span class="text-amber-800 ml-1.5">${formatDateShort(v.start)} – ${formatDateShort(v.end)}</span>
-                    </div>
-                    <button onclick="removeVacation('${v.id}')" class="text-amber-900 hover:text-red-600 font-semibold px-2 py-0.5 rounded">Remove</button>
-                  </div>
-                `).join('')}
-              </div>
-            ` : `<p class="mt-3 text-[11px] text-sage-muted">No vacation periods added yet.</p>`}
           </div>
 
           <div class="bg-white border border-sage-border rounded-2xl p-5 shadow-sm">
